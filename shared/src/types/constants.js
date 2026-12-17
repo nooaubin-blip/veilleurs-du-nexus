@@ -37,6 +37,15 @@ export const SHOP_SLOTS = 5;
 // Fusion : nombre d'exemplaires identiques requis.
 export const COMBINE_COUNT = 3;
 
+// Objets équipables.
+export const ITEM_SLOTS_PER_UNIT = 3; // objets portables par un combattant
+export const ITEM_DROP_ROUNDS = [1, 2, 3]; // manches garantissant un objet
+export const ITEM_DROP_EVERY = 3; // puis un objet toutes les N manches
+
+// Carrousel de draft : manches offrant un choix d'unité gratuit.
+export const DRAFT_ROUND_INTERVAL = 6; // manche 1, puis toutes les N manches
+export const DRAFT_OPTIONS = 5; // nombre d'unités proposées au carrousel
+
 // Matchmaking.
 export const BOT_FILL_DELAY_MS = 15000; // délai avant de compléter le salon avec des bots
 export const ROOM_EXPIRY_MS = 5 * 60 * 1000; // un salon inactif est libéré après ce délai

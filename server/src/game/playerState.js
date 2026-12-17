@@ -19,9 +19,15 @@ import {
   XP_PRICE,
   XP_PER_BUY,
   COMBINE_COUNT,
+  ITEM_SLOTS_PER_UNIT,
+  ITEM_DROP_ROUNDS,
+  ITEM_DROP_EVERY,
+  DRAFT_OPTIONS,
+  DRAFT_ROUND_INTERVAL,
 } from '../../../shared/src/index.js';
 import { UNITS_BY_ID, UNITS, rollCostForLevel, shopOddsForLevel } from '../../../shared/src/index.js';
 import { computeActiveSynergies } from '../../../shared/src/index.js';
+import { ITEMS_BY_ID, rollItem } from '../../../shared/src/index.js';
 
 export const BENCH_SIZE = 9;
 
@@ -29,6 +35,12 @@ let instanceCounter = 0;
 export function nextInstanceId() {
   instanceCounter += 1;
   return `u${instanceCounter}`;
+}
+
+let itemCounter = 0;
+export function nextItemId() {
+  itemCounter += 1;
+  return `it${itemCounter}`;
 }
 
 // Multiplicateur de statistiques selon le nombre d'étoiles (fusion).
@@ -56,9 +68,11 @@ export function createPlayerState({ id, name, isBot = false, socketId = null }) 
     alive: true,
     ready: false,
     bench: new Array(BENCH_SIZE).fill(null),
-    board: [], // { instanceId, unitId, star, row, col }
+    board: [], // { instanceId, unitId, star, row, col, items }
     shop: new Array(SHOP_SLOTS).fill(null),
     shopLocked: false,
+    items: [], // inventaire : { instanceId, itemId }
+    draft: null, // sélection d'unité offerte au carrousel : [unitId, ...]
     streak: 0, // positif = victoires consécutives, négatif = défaites consécutives
     lastWon: false,
     disconnected: false,
@@ -160,7 +174,16 @@ export function resolveCombines(state) {
         else state.board = state.board.filter((b) => b.instanceId !== inst.instanceId);
       }
       // Crée l'unité améliorée à l'emplacement du premier exemplaire de plateau, sinon premier slot libre.
-      const upgraded = { instanceId: nextInstanceId(), unitId, star: star + 1 };
+      // Les objets portés par les exemplaires fusionnés sont repris (excédent renvoyé à l'inventaire).
+      const mergedItems = [];
+      for (const inst of chosen) {
+        const source = inst.where === 'bench' ? state.bench[inst.index] : null;
+        const carried = (inst.items || (source && source.items) || []).slice();
+        mergedItems.push(...carried);
+      }
+      const keptItems = mergedItems.slice(0, ITEM_SLOTS_PER_UNIT);
+      for (const extra of mergedItems.slice(ITEM_SLOTS_PER_UNIT)) state.items.push(extra);
+      const upgraded = { instanceId: nextInstanceId(), unitId, star: star + 1, items: keptItems };
       const boardAnchor = chosen.find((c) => c.where === 'board');
       if (boardAnchor) {
         state.board.push({ ...upgraded, row: boardAnchor.row, col: boardAnchor.col });
@@ -187,7 +210,7 @@ export function buyUnit(state, slot) {
   if (freeSlot === -1) return { ok: false, error: 'Réserve pleine.' };
 
   state.gold -= unit.cost;
-  state.bench[freeSlot] = { instanceId: nextInstanceId(), unitId, star: 1 };
+  state.bench[freeSlot] = { instanceId: nextInstanceId(), unitId, star: 1, items: [] };
   state.shop[slot] = null;
   const upgrades = resolveCombines(state);
   return { ok: true, upgrades, benchSlot: freeSlot };
@@ -218,6 +241,91 @@ function inPlayerZone(row, col) {
   return PLAYER_ROWS.includes(row) && col >= 0 && col < BOARD_COLS;
 }
 
+// --- Objets équipables ----------------------------------------------------
+
+// Une manche accorde-t-elle un objet ? (manches de départ, puis périodicité)
+export function shouldGrantItem(round) {
+  if (ITEM_DROP_ROUNDS.includes(round)) return true;
+  return round > ITEM_DROP_ROUNDS.length && round % ITEM_DROP_EVERY === 0;
+}
+
+// Palier maximal d'objet disponible selon la manche (montée progressive).
+export function itemTierForRound(round) {
+  if (round <= 2) return 1;
+  if (round <= 6) return 2;
+  return 3;
+}
+
+// Ajoute un objet aléatoire à l'inventaire et renvoie l'entrée créée.
+export function grantRandomItem(state, rng, maxTier = 1) {
+  const def = rollItem(rng, maxTier);
+  const entry = { instanceId: nextItemId(), itemId: def.id };
+  state.items.push(entry);
+  return entry;
+}
+
+// Équipe un objet de l'inventaire sur une unité (réserve ou plateau).
+export function equipItem(state, unitInstanceId, itemInstanceId) {
+  const found = findInstance(state, unitInstanceId);
+  if (!found) return { ok: false, error: 'Unité introuvable.' };
+  const idx = state.items.findIndex((it) => it.instanceId === itemInstanceId);
+  if (idx === -1) return { ok: false, error: "Objet introuvable dans l'inventaire." };
+  const unit = found.unit;
+  if (!unit.items) unit.items = [];
+  if (unit.items.length >= ITEM_SLOTS_PER_UNIT) {
+    return { ok: false, error: `Cette unité porte déjà ${ITEM_SLOTS_PER_UNIT} objets.` };
+  }
+  const [entry] = state.items.splice(idx, 1);
+  unit.items.push(entry);
+  return { ok: true };
+}
+
+// Retire un objet porté par une unité et le renvoie à l'inventaire.
+export function unequipItem(state, unitInstanceId, itemInstanceId) {
+  const found = findInstance(state, unitInstanceId);
+  if (!found) return { ok: false, error: 'Unité introuvable.' };
+  const unit = found.unit;
+  const idx = (unit.items || []).findIndex((it) => it.instanceId === itemInstanceId);
+  if (idx === -1) return { ok: false, error: 'Objet non porté par cette unité.' };
+  const [entry] = unit.items.splice(idx, 1);
+  state.items.push(entry);
+  return { ok: true };
+}
+
+// --- Carrousel de draft ---------------------------------------------------
+
+// Une manche propose-t-elle un carrousel ? (manche 1, puis périodicité)
+export function isDraftRound(round) {
+  return round === 1 || round % DRAFT_ROUND_INTERVAL === 0;
+}
+
+// Génère les options du carrousel (unités de coût élevé, toutes factions).
+export function grantDraft(state, rng) {
+  const pool = UNITS.filter((u) => u.cost >= 2);
+  const source = pool.length ? pool : UNITS;
+  const options = [];
+  for (let i = 0; i < DRAFT_OPTIONS; i += 1) {
+    options.push(source[Math.floor(rng() * source.length)].id);
+  }
+  state.draft = options;
+  return options;
+}
+
+// Le joueur choisit une unité du carrousel : elle rejoint sa réserve gratuitement.
+export function pickDraft(state, slot) {
+  if (!Array.isArray(state.draft) || !state.draft.length) {
+    return { ok: false, error: 'Aucun carrousel en cours.' };
+  }
+  const unitId = state.draft[slot];
+  if (!unitId) return { ok: false, error: 'Choix invalide.' };
+  const freeSlot = state.bench.findIndex((s) => s === null);
+  if (freeSlot === -1) return { ok: false, error: 'Réserve pleine.' };
+  state.bench[freeSlot] = { instanceId: nextInstanceId(), unitId, star: 1, items: [] };
+  state.draft = null;
+  const upgrades = resolveCombines(state);
+  return { ok: true, upgrades, benchSlot: freeSlot };
+}
+
 function findInstance(state, instanceId) {
   const benchIndex = state.bench.findIndex((b) => b && b.instanceId === instanceId);
   if (benchIndex !== -1) return { where: 'bench', index: benchIndex, unit: state.bench[benchIndex] };
@@ -239,7 +347,14 @@ export function placeUnit(state, instanceId, row, col) {
     return { ok: false, error: 'Case déjà occupée.' };
   }
   state.bench[found.index] = null;
-  state.board.push({ instanceId, unitId: found.unit.unitId, star: found.unit.star, row, col });
+  state.board.push({
+    instanceId,
+    unitId: found.unit.unitId,
+    star: found.unit.star,
+    row,
+    col,
+    items: found.unit.items || [],
+  });
   return { ok: true };
 }
 
@@ -263,7 +378,7 @@ export function toBench(state, instanceId) {
   const freeSlot = state.bench.findIndex((s) => s === null);
   if (freeSlot === -1) return { ok: false, error: 'Réserve pleine.' };
   state.board = state.board.filter((b) => b.instanceId !== instanceId);
-  state.bench[freeSlot] = { instanceId, unitId: unit.unitId, star: unit.star };
+  state.bench[freeSlot] = { instanceId, unitId: unit.unitId, star: unit.star, items: unit.items || [] };
   return { ok: true };
 }
 
@@ -273,6 +388,8 @@ export function sellUnit(state, instanceId) {
   if (!found) return { ok: false, error: 'Unité introuvable.' };
   const refund = sellValue(found.unit.unitId, found.unit.star);
   state.gold += refund;
+  // Les objets portés reviennent à l'inventaire.
+  for (const entry of found.unit.items || []) state.items.push(entry);
   if (found.where === 'bench') state.bench[found.index] = null;
   else state.board = state.board.filter((b) => b.instanceId !== instanceId);
   return { ok: true, refund };
@@ -284,6 +401,11 @@ export function playerUnits(state) {
     ...state.board.map((b) => UNITS_BY_ID[b.unitId]),
     ...state.bench.filter(Boolean).map((b) => UNITS_BY_ID[b.unitId]),
   ].filter(Boolean);
+}
+
+// Liste compacte d'objets (inventaire ou portés) pour l'envoi au client.
+function publicItems(list) {
+  return (list || []).map((it) => ({ instanceId: it.instanceId, itemId: it.itemId }));
 }
 
 // Construit l'état privé envoyé au client.
@@ -305,8 +427,10 @@ export function privateState(state, { round, phase, players }) {
       income: incomePreview(state),
     },
     shop: [...state.shop],
-    bench: state.bench.map((b) => (b ? { instanceId: b.instanceId, unitId: b.unitId, star: b.star } : null)),
-    board: state.board.map((b) => ({ instanceId: b.instanceId, unitId: b.unitId, star: b.star, row: b.row, col: b.col })),
+    bench: state.bench.map((b) => (b ? { instanceId: b.instanceId, unitId: b.unitId, star: b.star, items: publicItems(b.items) } : null)),
+    board: state.board.map((b) => ({ instanceId: b.instanceId, unitId: b.unitId, star: b.star, row: b.row, col: b.col, items: publicItems(b.items) })),
+    items: publicItems(state.items),
+    draft: state.draft ? [...state.draft] : null,
     synergies: computeActiveSynergies(playerUnits(state)),
     players: players.map((p) => ({
       id: p.id,

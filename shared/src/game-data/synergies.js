@@ -13,6 +13,7 @@ export const SYNERGIES = {
     thresholds: [
       { count: 2, description: '+10 armure à tous les alliés.', effect: { type: 'armor', target: 'team', value: 10 } },
       { count: 4, description: '+25 armure et +150 PV à tous les alliés.', effect: { type: 'armor_hp', target: 'team', value: 25, value2: 150 } },
+      { count: 6, description: '+45 armure et +350 PV à tous les alliés.', effect: { type: 'armor_hp', target: 'team', value: 45, value2: 350 } },
     ],
   },
   Sylve: {
@@ -20,6 +21,7 @@ export const SYNERGIES = {
     thresholds: [
       { count: 2, description: 'Les alliés récupèrent 20 PV par seconde.', effect: { type: 'regen', target: 'team', value: 20 } },
       { count: 4, description: 'Les alliés récupèrent 60 PV par seconde.', effect: { type: 'regen', target: 'team', value: 60 } },
+      { count: 6, description: 'Les alliés récupèrent 110 PV par seconde.', effect: { type: 'regen', target: 'team', value: 110 } },
     ],
   },
   Cendre: {
@@ -27,6 +29,7 @@ export const SYNERGIES = {
     thresholds: [
       { count: 2, description: '+15 % de dégâts infligés à tous les alliés.', effect: { type: 'dmg_pct', target: 'team', value: 15 } },
       { count: 4, description: '+35 % de dégâts infligés à tous les alliés.', effect: { type: 'dmg_pct', target: 'team', value: 35 } },
+      { count: 6, description: '+60 % de dégâts infligés à tous les alliés.', effect: { type: 'dmg_pct', target: 'team', value: 60 } },
     ],
   },
   Flux: {
@@ -34,6 +37,7 @@ export const SYNERGIES = {
     thresholds: [
       { count: 2, description: '+15 % de vitesse d’attaque aux alliés.', effect: { type: 'as_pct', target: 'team', value: 15 } },
       { count: 4, description: '+35 % de vitesse d’attaque aux alliés.', effect: { type: 'as_pct', target: 'team', value: 35 } },
+      { count: 6, description: '+60 % de vitesse d’attaque aux alliés.', effect: { type: 'as_pct', target: 'team', value: 60 } },
     ],
   },
   Crépuscule: {
@@ -41,6 +45,7 @@ export const SYNERGIES = {
     thresholds: [
       { count: 2, description: 'Les attaques ignorent 8 armure ennemie.', effect: { type: 'pierce', target: 'team', value: 8 } },
       { count: 4, description: 'Les attaques ignorent 20 armure ennemie.', effect: { type: 'pierce', target: 'team', value: 20 } },
+      { count: 6, description: 'Les attaques ignorent 35 armure ennemie.', effect: { type: 'pierce', target: 'team', value: 35 } },
     ],
   },
   Gardien: {
@@ -48,6 +53,7 @@ export const SYNERGIES = {
     thresholds: [
       { count: 2, description: 'Les Gardiens gagnent +250 PV.', effect: { type: 'hp_owners', target: 'role', value: 250 } },
       { count: 4, description: 'Les Gardiens gagnent +600 PV.', effect: { type: 'hp_owners', target: 'role', value: 600 } },
+      { count: 6, description: 'Les Gardiens gagnent +1200 PV.', effect: { type: 'hp_owners', target: 'role', value: 1200 } },
     ],
   },
   Duelliste: {
@@ -55,6 +61,7 @@ export const SYNERGIES = {
     thresholds: [
       { count: 2, description: 'Les Duellistes gagnent +20 puissance d’attaque.', effect: { type: 'ad_owners', target: 'role', value: 20 } },
       { count: 4, description: 'Les Duellistes gagnent +50 puissance d’attaque.', effect: { type: 'ad_owners', target: 'role', value: 50 } },
+      { count: 6, description: 'Les Duellistes gagnent +90 puissance d’attaque.', effect: { type: 'ad_owners', target: 'role', value: 90 } },
     ],
   },
   Arcaniste: {
@@ -62,6 +69,7 @@ export const SYNERGIES = {
     thresholds: [
       { count: 2, description: 'Les Arcanistes infligent +25 % de dégâts de capacité.', effect: { type: 'ap_owners', target: 'role', value: 25 } },
       { count: 4, description: 'Les Arcanistes infligent +60 % de dégâts de capacité.', effect: { type: 'ap_owners', target: 'role', value: 60 } },
+      { count: 6, description: 'Les Arcanistes infligent +110 % de dégâts de capacité.', effect: { type: 'ap_owners', target: 'role', value: 110 } },
     ],
   },
   Éclaireur: {
@@ -69,6 +77,7 @@ export const SYNERGIES = {
     thresholds: [
       { count: 2, description: 'Les Éclaireurs gagnent +1 portée et +10 % de vitesse d’attaque.', effect: { type: 'scout_owners', target: 'role', value: 10 } },
       { count: 3, description: 'Les Éclaireurs gagnent +1 portée et +25 % de vitesse d’attaque.', effect: { type: 'scout_owners', target: 'role', value: 25 } },
+      { count: 4, description: 'Les Éclaireurs gagnent +1 portée et +45 % de vitesse d’attaque.', effect: { type: 'scout_owners', target: 'role', value: 45 } },
     ],
   },
   Médiateur: {
@@ -76,6 +85,7 @@ export const SYNERGIES = {
     thresholds: [
       { count: 2, description: 'Les Médiateurs soignent 30 PV/s dans un rayon proche.', effect: { type: 'mediator_owners', target: 'role', value: 30 } },
       { count: 3, description: 'Les Médiateurs soignent 70 PV/s dans un rayon proche.', effect: { type: 'mediator_owners', target: 'role', value: 70 } },
+      { count: 4, description: 'Les Médiateurs soignent 120 PV/s dans un rayon proche.', effect: { type: 'mediator_owners', target: 'role', value: 120 } },
     ],
   },
 };

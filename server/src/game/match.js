@@ -9,6 +9,8 @@ import {
   ROUND_BASE_DAMAGE,
   BOARD_COLS,
   UNITS,
+  DRAFT_OPTIONS,
+  ITEM_SLOTS_PER_UNIT,
 } from '../../../shared/src/index.js';
 import { toSeed, mulberry32 } from './rng.js';
 import {
@@ -22,6 +24,13 @@ import {
   maxUnits,
   privateState,
   starMultiplier,
+  shouldGrantItem,
+  itemTierForRound,
+  grantRandomItem,
+  isDraftRound,
+  grantDraft,
+  pickDraft,
+  equipItem,
 } from './playerState.js';
 import { buildFightUnit, simulate, publicUnit } from './combat.js';
 
@@ -81,7 +90,15 @@ function buildNeutralTeam(round) {
 // Convertit le plateau d'un joueur en unités de combat côté "ally" (rangées 2-3).
 function buildAllyTeam(player) {
   return player.board.map((b) =>
-    buildFightUnit({ instanceId: b.instanceId, unitId: b.unitId, star: b.star, team: 'ally', row: b.row, col: b.col }),
+    buildFightUnit({
+      instanceId: b.instanceId,
+      unitId: b.unitId,
+      star: b.star,
+      team: 'ally',
+      row: b.row,
+      col: b.col,
+      items: b.items || [],
+    }),
   );
 }
 
@@ -96,6 +113,7 @@ function buildEnemyTeamFromBoard(opponent) {
       team: 'enemy',
       row: b.row === 2 ? 1 : 0,
       col: b.col,
+      items: b.items || [],
     }),
   );
 }
@@ -132,6 +150,15 @@ function tryPlaceBot(bot, instanceId, rng) {
     if (res.ok) return true;
   }
   return false;
+}
+
+// Équipe automatiquement les objets des bots sur leurs unités du plateau.
+function autoEquipBot(bot) {
+  for (const item of [...bot.items]) {
+    const target = bot.board.find((b) => (b.items || []).length < ITEM_SLOTS_PER_UNIT);
+    if (!target) break;
+    equipItem(bot, target.instanceId, item.instanceId);
+  }
 }
 
 export class Match {
@@ -205,7 +232,18 @@ export class Match {
       if (p.level < MAX_LEVEL) addXp(p, 2); // progression passive
       if (!p.shopLocked) rollShop(p, rng); // une boutique verrouillée est conservée
       p.ready = false;
-      if (p.isBot) runBotTurn(p, rng);
+      p.draft = null; // un carrousel non résolu ne se reporte pas sur la manche suivante
+      // Objet équipable offert à certaines manches (palier progressif selon la manche).
+      if (shouldGrantItem(this.round)) grantRandomItem(p, rng, itemTierForRound(this.round));
+      // Carrousel de draft : choix d'unité gratuit.
+      if (isDraftRound(this.round)) {
+        grantDraft(p, rng);
+        if (p.isBot) pickDraft(p, Math.floor(rng() * DRAFT_OPTIONS));
+      }
+      if (p.isBot) {
+        runBotTurn(p, rng);
+        autoEquipBot(p);
+      }
     }
 
     const endsAt = Date.now() + RECRUIT_MS;

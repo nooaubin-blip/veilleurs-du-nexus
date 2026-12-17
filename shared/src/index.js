@@ -5,3 +5,4 @@ export * from './types/constants.js';
 export * from './types/events.js';
 export * from './game-data/units.js';
 export * from './game-data/synergies.js';
+export * from './game-data/items.js';

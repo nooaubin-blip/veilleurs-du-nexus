@@ -372,6 +372,7 @@ export function createBattlefield(canvas, initialOptions = {}) {
       unitId: data.unitId,
       color: data.color || def.color,
       role: def.role,
+      faction: def.faction,
       star: data.star || 1,
     });
     tumbler.add(model);

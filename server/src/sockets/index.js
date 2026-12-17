@@ -17,6 +17,9 @@ import {
   moveUnit,
   toBench,
   sellUnit,
+  equipItem,
+  unequipItem,
+  pickDraft,
 } from '../game/playerState.js';
 
 export function createSocketServer(httpServer) {
@@ -163,6 +166,22 @@ export function createSocketServer(httpServer) {
 
     socket.on(C2S.UNIT_SELL, (payload = {}) => {
       gameAction(socket, (_m, player) => sellUnit(player, payload.instanceId));
+    });
+
+    socket.on(C2S.ITEM_EQUIP, (payload = {}) => {
+      gameAction(socket, (_m, player) => equipItem(player, payload.instanceId, payload.itemInstanceId));
+    });
+
+    socket.on(C2S.ITEM_UNEQUIP, (payload = {}) => {
+      gameAction(socket, (_m, player) => unequipItem(player, payload.instanceId, payload.itemInstanceId));
+    });
+
+    socket.on(C2S.DRAFT_PICK, (payload = {}) => {
+      gameAction(socket, (_m, player) => {
+        const slot = Number(payload.slot);
+        if (!Number.isInteger(slot)) return { ok: false, error: 'Choix invalide.' };
+        return pickDraft(player, slot);
+      });
     });
 
     socket.on(C2S.COMBAT_READY, () => {

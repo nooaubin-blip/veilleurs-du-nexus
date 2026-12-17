@@ -23,6 +23,9 @@ export const C2S = {
   UNIT_MOVE: 'unit:move', // déplacer une unité sur le plateau
   UNIT_BENCH: 'unit:bench', // renvoyer une unité du plateau vers la réserve
   UNIT_SELL: 'unit:sell', // vendre une unité
+  ITEM_EQUIP: 'item:equip', // équiper un objet de l'inventaire sur une unité
+  ITEM_UNEQUIP: 'item:unequip', // retirer un objet d'une unité
+  DRAFT_PICK: 'draft:pick', // choisir une unité au carrousel de draft
   COMBAT_READY: 'combat:ready', // le joueur est prêt pour le combat
 };
 

@@ -4,6 +4,7 @@
 
 import { BOARD_ROWS, BOARD_COLS } from '../../../shared/src/index.js';
 import { UNITS_BY_ID, SYNERGIES, activeThreshold } from '../../../shared/src/index.js';
+import { ITEMS_BY_ID } from '../../../shared/src/index.js';
 import { mulberry32 } from './rng.js';
 import { starMultiplier } from './playerState.js';
 
@@ -20,10 +21,34 @@ function chebyshev(a, b) {
 }
 
 // Construit une entité de combat à partir d'une unité du plateau.
-export function buildFightUnit({ instanceId, unitId, star, team, row, col }) {
+// `items` est la liste d'objets équipés ({ instanceId, itemId }) appliqués par-dessus
+// les statistiques de base (les bonus plats s'ajoutent, les pourcentages s'accumulent).
+export function buildFightUnit({ instanceId, unitId, star, team, row, col, items = [] }) {
   const def = UNITS_BY_ID[unitId];
   const mult = starMultiplier(star);
-  const maxHp = Math.round(def.stats.hp * mult);
+  let maxHp = Math.round(def.stats.hp * mult);
+  let ad = Math.round(def.stats.ad * mult);
+  let armor = def.stats.armor;
+  let shield = 0;
+  let regen = 0;
+  let dmgPct = 0;
+  let asPct = 0;
+  let apPct = 0;
+  let pierce = 0;
+  for (const entry of items || []) {
+    const item = ITEMS_BY_ID[entry?.itemId || entry];
+    if (!item) continue;
+    const s = item.stats || {};
+    if (s.hp) maxHp += s.hp;
+    if (s.ad) ad += s.ad;
+    if (s.armor) armor += s.armor;
+    if (s.shield) shield += s.shield;
+    if (s.regen) regen += s.regen;
+    if (s.dmgPct) dmgPct += s.dmgPct;
+    if (s.asPct) asPct += s.asPct;
+    if (s.apPct) apPct += s.apPct;
+    if (s.pierce) pierce += s.pierce;
+  }
   return {
     id: instanceId,
     unitId,
@@ -37,17 +62,17 @@ export function buildFightUnit({ instanceId, unitId, star, team, row, col }) {
     faction: def.faction,
     maxHp,
     hp: maxHp,
-    shield: 0,
-    ad: Math.round(def.stats.ad * mult),
+    shield,
+    ad,
     range: def.stats.range,
     attackSpeed: def.stats.attackSpeed,
-    armor: def.stats.armor,
-    // Modificateurs issus des synergies.
-    dmgPct: 0,
-    asPct: 0,
-    pierce: 0,
-    apPct: 0,
-    regen: 0,
+    armor,
+    // Modificateurs issus des synergies et des objets.
+    dmgPct,
+    asPct,
+    pierce,
+    apPct,
+    regen,
     ability: def.ability,
     abilityTimer: def.ability.cooldown,
     attackTimer: 0,

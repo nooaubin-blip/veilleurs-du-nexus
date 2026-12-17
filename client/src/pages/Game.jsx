@@ -7,12 +7,14 @@ import SynergyPanel from '../components/SynergyPanel.jsx';
 import Shop from '../components/Shop.jsx';
 import Lobby from '../components/Lobby.jsx';
 import UnitDetail from '../components/UnitDetail.jsx';
+import InventoryPanel from '../components/InventoryPanel.jsx';
+import DraftModal from '../components/DraftModal.jsx';
 import { useToast } from '../components/Toast.jsx';
 import { connectSocket, disconnectSocket, getSocket, emit, C2S, S2C } from '../services/socket.js';
-import { startMusic, setMood, stopMusic, setVolume, unlockAudio, playSfx } from '../game/audio.js';
+import { startMusic, setMood, stopMusic, setMusicVolume, setSfxVolume, unlockAudio, playSfx } from '../game/audio.js';
 
 const SETTINGS_KEY = 'nexus:settings';
-const DEFAULT_SETTINGS = { volume: 0.6, quality: 'high', reducedMotion: false, autoRotate: true };
+const DEFAULT_SETTINGS = { musicVolume: 0.6, sfxVolume: 0.9, quality: 'high', reducedMotion: false, autoRotate: true };
 
 function loadSettings() {
   try {
@@ -122,7 +124,8 @@ export default function Game() {
 
   // Audio d'ambiance : démarre la musique et débloque le contexte au premier geste.
   useEffect(() => {
-    setVolume(settings.volume);
+    setMusicVolume(settings.musicVolume);
+    setSfxVolume(settings.sfxVolume);
     const unlock = () => unlockAudio();
     window.addEventListener('pointerdown', unlock, { once: true });
     startMusic('calm');
@@ -133,10 +136,14 @@ export default function Game() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  // Applique le volume quand le réglage change.
+  // Applique les volumes quand les réglages changent.
   useEffect(() => {
-    setVolume(settings.volume);
-  }, [settings.volume]);
+    setMusicVolume(settings.musicVolume);
+  }, [settings.musicVolume]);
+
+  useEffect(() => {
+    setSfxVolume(settings.sfxVolume);
+  }, [settings.sfxVolume]);
 
   // Quitte proprement le matchmaking si l'on sort de l'écran de partie.
   useEffect(() => {
@@ -154,6 +161,8 @@ export default function Game() {
   const bench = view?.bench || [];
   const shop = view?.shop || [];
   const synergies = view?.synergies || [];
+  const items = view?.items || [];
+  const draft = view?.draft || null;
   const you = view?.you || null;
   const players = view?.players || match?.players || [];
   const youId = match?.youId ?? youIdRef.current;
@@ -299,6 +308,36 @@ export default function Game() {
     setSelected(null);
   }, [selectedUnit, selected]);
 
+  // Équipe un objet de l'inventaire sur l'unité sélectionnée.
+  const equipOnSelected = useCallback(
+    (itemInstanceId) => {
+      if (!inRecruit || !selectedUnit) return;
+      emit(C2S.ITEM_EQUIP, { instanceId: selectedUnit.instanceId, itemInstanceId });
+      playSfx('buy');
+    },
+    [inRecruit, selectedUnit]
+  );
+
+  // Retire un objet porté par l'unité sélectionnée (retour à l'inventaire).
+  const unequipFromSelected = useCallback(
+    (itemInstanceId) => {
+      if (!inRecruit || !selectedUnit) return;
+      emit(C2S.ITEM_UNEQUIP, { instanceId: selectedUnit.instanceId, itemInstanceId });
+      playSfx('click');
+    },
+    [inRecruit, selectedUnit]
+  );
+
+  // Choix d'une unité au carrousel de draft.
+  const pickDraftUnit = useCallback(
+    (slot) => {
+      if (!inRecruit) return;
+      emit(C2S.DRAFT_PICK, { slot });
+      playSfx('buy');
+    },
+    [inRecruit]
+  );
+
   const cancelQueue = useCallback(() => {
     emit(C2S.QUEUE_LEAVE);
     disconnectSocket();
@@ -391,10 +430,18 @@ export default function Game() {
               canBench={selected.source === 'board'}
               onBench={benchSelected}
               onSell={sellSelected}
+              onUnequip={unequipFromSelected}
             />
           )}
 
           <SynergyPanel synergies={synergies} />
+
+          <InventoryPanel
+            items={items}
+            selectedName={selectedUnit ? selectedUnit.def?.name : null}
+            onEquip={equipOnSelected}
+            busy={!inRecruit}
+          />
 
           <section className="players glass" aria-label="Joueurs">
             <h3 className="players__title">Joueurs</h3>
@@ -438,6 +485,11 @@ export default function Game() {
           </button>
         </div>
       </footer>
+
+      {/* Carrousel de draft : choix gratuit d'une unité */}
+      {inRecruit && draft && !showResult && (
+        <DraftModal options={draft} onPick={pickDraftUnit} busy={!inRecruit} />
+      )}
 
       {/* Superposition de résultat de manche */}
       {showResult && (

@@ -72,8 +72,8 @@ function makeLimb(material, { upper = 0.28, lower = 0.28, radius = 0.07, taper =
 
 // --- Personnage ------------------------------------------------------------
 
-// Construit un personnage articulé complet pour un rôle donné.
-// def = { unitId, color, star, role }
+// Construit un personnage articulé complet pour un rôle et une faction donnés.
+// def = { unitId, color, star, role, faction }
 function buildHumanoid(def) {
   const baseColor = new THREE.Color(def.color || '#22d3ee');
   const accentColor = baseColor.clone().offsetHSL(0, 0.06, 0.18);
@@ -174,6 +174,17 @@ function buildHumanoid(def) {
     floaty,
   });
 
+  applyFactionStyle(def.faction, {
+    head,
+    torso,
+    hips,
+    armorMat,
+    accentMat,
+    clothMat,
+    track,
+    floaty,
+  });
+
   group.userData = {
     meshes,
     rig,
@@ -252,8 +263,60 @@ function applyRoleGear(role, ctx) {
 
 // --- API publique ----------------------------------------------------------
 
+// Ajoute la signature visuelle propre à la faction, par-dessus l'équipement de rôle.
+// Objectif : reconnaître une faction d'un coup d'œil sur le plateau.
+function applyFactionStyle(faction, ctx) {
+  const { head, torso, armorMat, accentMat, clothMat, track, floaty } = ctx;
+  switch (faction) {
+    case 'Bastion': {
+      // Épaulières anguleuses et emblème de poitrine (aspect massif).
+      track(part(torso, new THREE.BoxGeometry(0.15, 0.11, 0.17), armorMat, [0.2, 0.24, 0]));
+      track(part(torso, new THREE.BoxGeometry(0.15, 0.11, 0.17), armorMat, [-0.2, 0.24, 0]));
+      track(part(torso, new THREE.BoxGeometry(0.12, 0.12, 0.04), accentMat, [0, 0.06, 0.17]));
+      break;
+    }
+    case 'Sylve': {
+      // Feuillages d'épaule et pousse lumineuse.
+      track(part(torso, new THREE.ConeGeometry(0.08, 0.22, 5), clothMat, [0.2, 0.31, -0.03], [0.4, 0, -0.5]));
+      track(part(torso, new THREE.ConeGeometry(0.08, 0.22, 5), clothMat, [-0.2, 0.31, -0.03], [0.4, 0, 0.5]));
+      const sprout = track(part(head, new THREE.ConeGeometry(0.05, 0.16, 5), accentMat, [0, 0.2, 0]));
+      sprout.userData.floaty = true;
+      sprout.userData.baseY = 0.2;
+      floaty.push(sprout);
+      break;
+    }
+    case 'Cendre': {
+      // Cornes et braise flottante.
+      track(part(head, new THREE.ConeGeometry(0.035, 0.18, 6), accentMat, [0.08, 0.18, 0], [0, 0, -0.35]));
+      track(part(head, new THREE.ConeGeometry(0.035, 0.18, 6), accentMat, [-0.08, 0.18, 0], [0, 0, 0.35]));
+      const ember = track(part(torso, new THREE.IcosahedronGeometry(0.05, 0), accentMat, [0.26, 0.05, 0.12]));
+      ember.userData.floaty = true;
+      ember.userData.baseY = 0.05;
+      floaty.push(ember);
+      break;
+    }
+    case 'Flux': {
+      // Halo d'énergie au-dessus de la tête et éclat latéral.
+      const halo = track(part(head, new THREE.TorusGeometry(0.12, 0.015, 8, 22), accentMat, [0, 0.23, 0], [Math.PI / 2, 0, 0]));
+      halo.userData.floaty = true;
+      halo.userData.baseY = 0.23;
+      floaty.push(halo);
+      track(part(torso, new THREE.OctahedronGeometry(0.045, 0), accentMat, [-0.24, 0.12, 0.1]));
+      break;
+    }
+    case 'Crépuscule':
+    default: {
+      // Capuche tombante et écharpe d'ombre.
+      track(part(head, new THREE.ConeGeometry(0.16, 0.26, 8), clothMat, [0, 0.12, -0.02]));
+      track(part(torso, new THREE.BoxGeometry(0.3, 0.08, 0.16), clothMat, [0, 0.26, 0.02]));
+      track(part(torso, new THREE.OctahedronGeometry(0.05, 0), accentMat, [0.24, 0.12, 0.12]));
+      break;
+    }
+  }
+}
+
 // Construit le modèle d'une unité. Conservé compatible avec l'ancien appel.
-// def = { unitId, color, star, role }
+// def = { unitId, color, star, role, faction }
 export function createUnitModel(def = {}) {
   const role = def.role || 'Duelliste';
   const star = def.star || 1;

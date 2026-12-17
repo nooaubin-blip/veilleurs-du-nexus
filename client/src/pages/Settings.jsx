@@ -1,11 +1,11 @@
 import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useToast } from '../components/Toast.jsx';
-import { setVolume, startMusic, stopMusic, unlockAudio } from '../game/audio.js';
+import { setMusicVolume, setSfxVolume, startMusic, stopMusic, unlockAudio } from '../game/audio.js';
 
 // Réglages persistés localement. Influencent la scène 3D et les animations.
 const SETTINGS_KEY = 'nexus:settings';
-const DEFAULT_SETTINGS = { volume: 0.6, quality: 'high', reducedMotion: false, autoRotate: true };
+const DEFAULT_SETTINGS = { musicVolume: 0.6, sfxVolume: 0.9, quality: 'high', reducedMotion: false, autoRotate: true };
 
 function loadSettings() {
   try {
@@ -31,9 +31,10 @@ export default function Settings() {
     }
   }, [settings]);
 
-  // Musique d'ambiance pendant les réglages : le volume est donc audible en direct.
+  // Musique d'ambiance pendant les réglages : les deux volumes sont donc audibles en direct.
   useEffect(() => {
-    setVolume(settings.volume);
+    setMusicVolume(settings.musicVolume);
+    setSfxVolume(settings.sfxVolume);
     const unlock = () => unlockAudio();
     window.addEventListener('pointerdown', unlock, { once: true });
     startMusic('calm');
@@ -45,8 +46,12 @@ export default function Settings() {
   }, []);
 
   useEffect(() => {
-    setVolume(settings.volume);
-  }, [settings.volume]);
+    setMusicVolume(settings.musicVolume);
+  }, [settings.musicVolume]);
+
+  useEffect(() => {
+    setSfxVolume(settings.sfxVolume);
+  }, [settings.sfxVolume]);
 
   const update = (patch) => setSettings((s) => ({ ...s, ...patch }));
 
@@ -67,19 +72,33 @@ export default function Settings() {
 
         <section className="settings__group">
           <h2 className="settings__group-title">Audio</h2>
-          <label className="settings__row" htmlFor="set-volume">
-            <span>Volume général</span>
+          <label className="settings__row" htmlFor="set-music">
+            <span>Musique</span>
             <input
-              id="set-volume"
+              id="set-music"
               type="range"
               min="0"
               max="1"
               step="0.05"
-              value={settings.volume}
-              onChange={(e) => update({ volume: Number(e.target.value) })}
-              aria-valuetext={`${Math.round(settings.volume * 100)} pour cent`}
+              value={settings.musicVolume}
+              onChange={(e) => update({ musicVolume: Number(e.target.value) })}
+              aria-valuetext={`${Math.round(settings.musicVolume * 100)} pour cent`}
             />
-            <span className="settings__value">{Math.round(settings.volume * 100)}%</span>
+            <span className="settings__value">{Math.round(settings.musicVolume * 100)}%</span>
+          </label>
+          <label className="settings__row" htmlFor="set-sfx">
+            <span>Effets sonores</span>
+            <input
+              id="set-sfx"
+              type="range"
+              min="0"
+              max="1"
+              step="0.05"
+              value={settings.sfxVolume}
+              onChange={(e) => update({ sfxVolume: Number(e.target.value) })}
+              aria-valuetext={`${Math.round(settings.sfxVolume * 100)} pour cent`}
+            />
+            <span className="settings__value">{Math.round(settings.sfxVolume * 100)}%</span>
           </label>
         </section>
 

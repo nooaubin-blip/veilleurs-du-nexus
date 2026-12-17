@@ -7,7 +7,8 @@ let ctx = null;
 let master = null;
 let musicBus = null;
 let sfxBus = null;
-let volume = 0.6;
+let musicVolume = 0.6;
+let sfxVolume = 0.9;
 let muted = false;
 let noiseBuffer = null;
 
@@ -22,13 +23,13 @@ function ensure() {
   const AC = window.AudioContext || window.webkitAudioContext;
   ctx = new AC();
   master = ctx.createGain();
-  master.gain.value = muted ? 0 : volume;
+  master.gain.value = muted ? 0 : 1;
   master.connect(ctx.destination);
   musicBus = ctx.createGain();
-  musicBus.gain.value = 0.5;
+  musicBus.gain.value = musicVolume;
   musicBus.connect(master);
   sfxBus = ctx.createGain();
-  sfxBus.gain.value = 0.9;
+  sfxBus.gain.value = sfxVolume;
   sfxBus.connect(master);
   return ctx;
 }
@@ -39,14 +40,21 @@ export function unlockAudio() {
   if (c && c.state === 'suspended') c.resume().catch(() => {});
 }
 
-export function setVolume(v) {
-  volume = Math.max(0, Math.min(1, Number(v) || 0));
-  if (master) master.gain.value = muted ? 0 : volume;
+// Volume de la musique (buses séparées : musique / bruitages).
+export function setMusicVolume(v) {
+  musicVolume = Math.max(0, Math.min(1, Number(v) || 0));
+  if (musicBus) musicBus.gain.value = musicVolume;
+}
+
+// Volume des effets sonores.
+export function setSfxVolume(v) {
+  sfxVolume = Math.max(0, Math.min(1, Number(v) || 0));
+  if (sfxBus) sfxBus.gain.value = sfxVolume;
 }
 
 export function setMuted(m) {
   muted = Boolean(m);
-  if (master) master.gain.value = muted ? 0 : volume;
+  if (master) master.gain.value = muted ? 0 : 1;
 }
 
 export function isMuted() {
