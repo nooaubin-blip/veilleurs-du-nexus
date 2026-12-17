@@ -17,6 +17,7 @@ export const C2S = {
   ROOM_READY: 'room:ready', // le joueur est prêt dans le salon
   SHOP_BUY: 'shop:buy', // acheter l'unité d'un emplacement de boutique
   SHOP_REROLL: 'shop:reroll', // relancer la boutique
+  SHOP_LOCK: 'shop:lock', // verrouiller/déverrouiller la boutique entre les manches
   BUY_XP: 'xp:buy', // acheter de l'expérience
   UNIT_PLACE: 'unit:place', // placer une unité de la réserve sur le plateau
   UNIT_MOVE: 'unit:move', // déplacer une unité sur le plateau

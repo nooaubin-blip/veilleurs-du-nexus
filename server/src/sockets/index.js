@@ -11,6 +11,7 @@ import { mulberry32, toSeed } from '../game/rng.js';
 import {
   buyUnit,
   rerollShop,
+  lockShop,
   buyXp,
   placeUnit,
   moveUnit,
@@ -138,6 +139,10 @@ export function createSocketServer(httpServer) {
 
     socket.on(C2S.SHOP_REROLL, () => {
       gameAction(socket, (_m, player, rng) => rerollShop(player, rng));
+    });
+
+    socket.on(C2S.SHOP_LOCK, (payload = {}) => {
+      gameAction(socket, (_m, player) => lockShop(player, payload.locked));
     });
 
     socket.on(C2S.BUY_XP, () => {

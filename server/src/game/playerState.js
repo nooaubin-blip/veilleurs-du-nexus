@@ -14,7 +14,7 @@ import {
   BASE_INCOME,
   INTEREST_PER,
   INTEREST_CAP,
-  WIN_BONUS,
+  STREAK_GOLD,
   REROLL_COST,
   XP_PRICE,
   XP_PER_BUY,
@@ -58,9 +58,17 @@ export function createPlayerState({ id, name, isBot = false, socketId = null }) 
     bench: new Array(BENCH_SIZE).fill(null),
     board: [], // { instanceId, unitId, star, row, col }
     shop: new Array(SHOP_SLOTS).fill(null),
+    shopLocked: false,
+    streak: 0, // positif = victoires consécutives, négatif = défaites consécutives
     lastWon: false,
     disconnected: false,
   };
+}
+
+// Bonus d'or lié à la série en cours (index = valeur absolue de la série).
+export function streakGold(streak) {
+  const idx = Math.min(STREAK_GOLD.length - 1, Math.abs(streak));
+  return STREAK_GOLD[idx] || 0;
 }
 
 export function maxUnits(state) {
@@ -81,12 +89,19 @@ export function addXp(state, amount) {
   if (state.level >= MAX_LEVEL) state.xp = 0;
 }
 
-// Revenus de début de manche : base + intérêts (+ bonus de victoire précédente).
+// Revenus de début de manche : base + intérêts + bonus de série (victoires/défaites).
 export function applyRoundIncome(state) {
   const interest = Math.min(INTEREST_CAP, Math.floor(state.gold / INTEREST_PER));
-  const bonus = state.lastWon ? WIN_BONUS : 0;
-  state.gold += BASE_INCOME + interest + bonus;
-  return { interest, bonus };
+  const streakBonus = streakGold(state.streak);
+  state.gold += BASE_INCOME + interest + streakBonus;
+  return { interest, streakBonus };
+}
+
+// Aperçu des revenus de la prochaine manche (affiché dans le HUD).
+export function incomePreview(state) {
+  const interest = Math.min(INTEREST_CAP, Math.floor(state.gold / INTEREST_PER));
+  const streakBonus = streakGold(state.streak);
+  return { base: BASE_INCOME, interest, streakBonus, total: BASE_INCOME + interest + streakBonus };
 }
 
 // Tire une boutique complète selon le niveau du joueur.
@@ -185,6 +200,12 @@ export function rerollShop(state, rng) {
   return { ok: true };
 }
 
+// Verrouille (ou déverrouille) la boutique : la sélection est conservée entre les manches.
+export function lockShop(state, locked) {
+  state.shopLocked = Boolean(locked);
+  return { ok: true, locked: state.shopLocked };
+}
+
 export function buyXp(state) {
   if (state.level >= MAX_LEVEL) return { ok: false, error: 'Niveau maximum atteint.' };
   if (state.gold < XP_PRICE) return { ok: false, error: 'Or insuffisant.' };
@@ -279,6 +300,9 @@ export function privateState(state, { round, phase, players }) {
       round,
       phase,
       maxUnits: maxUnits(state),
+      streak: state.streak,
+      shopLocked: state.shopLocked,
+      income: incomePreview(state),
     },
     shop: [...state.shop],
     bench: state.bench.map((b) => (b ? { instanceId: b.instanceId, unitId: b.unitId, star: b.star } : null)),

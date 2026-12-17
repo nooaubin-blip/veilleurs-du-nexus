@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useToast } from '../components/Toast.jsx';
+import { setVolume, startMusic, stopMusic, unlockAudio } from '../game/audio.js';
 
 // Réglages persistés localement. Influencent la scène 3D et les animations.
 const SETTINGS_KEY = 'nexus:settings';
@@ -29,6 +30,23 @@ export default function Settings() {
       /* stockage indisponible : on ignore */
     }
   }, [settings]);
+
+  // Musique d'ambiance pendant les réglages : le volume est donc audible en direct.
+  useEffect(() => {
+    setVolume(settings.volume);
+    const unlock = () => unlockAudio();
+    window.addEventListener('pointerdown', unlock, { once: true });
+    startMusic('calm');
+    return () => {
+      window.removeEventListener('pointerdown', unlock);
+      stopMusic();
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  useEffect(() => {
+    setVolume(settings.volume);
+  }, [settings.volume]);
 
   const update = (patch) => setSettings((s) => ({ ...s, ...patch }));
 

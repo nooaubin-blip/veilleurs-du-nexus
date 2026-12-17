@@ -203,7 +203,7 @@ export class Match {
     for (const p of this.alivePlayers()) {
       applyRoundIncome(p);
       if (p.level < MAX_LEVEL) addXp(p, 2); // progression passive
-      rollShop(p, rng);
+      if (!p.shopLocked) rollShop(p, rng); // une boutique verrouillée est conservée
       p.ready = false;
       if (p.isBot) runBotTurn(p, rng);
     }
@@ -303,6 +303,9 @@ export class Match {
         damage = ROUND_BASE_DAMAGE + sim.enemySurvivorStars;
         player.nexus = Math.max(0, player.nexus - damage);
       }
+      // Série : +1 par victoire consécutive, -1 par défaite consécutive, inchangée sur égalité.
+      if (playerWon) player.streak = player.streak > 0 ? player.streak + 1 : 1;
+      else if (!drew) player.streak = player.streak < 0 ? player.streak - 1 : -1;
       player.lastWon = playerWon;
 
       if (player.nexus <= 0 && player.alive) {

@@ -63,6 +63,16 @@ export default function GameHud({ you, phase, endsAt, round }) {
           <Icon src="/assets/icons/gold.svg" label="Or" />
           <span className="hud__value">{you.gold}</span>
         </div>
+        {you.income && (
+          <div
+            className="hud__stat"
+            title={`Revenus de la prochaine manche : ${you.income.base} de base + ${you.income.interest} d'intérêts + ${you.income.streakBonus} de série`}
+          >
+            <Icon src="/assets/icons/income.svg" label="Revenus" />
+            <span className="hud__value">+{you.income.total}</span>
+            <span className="hud__sub">/manche</span>
+          </div>
+        )}
         <div className="hud__stat" title="Niveau">
           <span className="hud__badge">Niv.</span>
           <span className="hud__value">{you.level}</span>
@@ -77,6 +87,19 @@ export default function GameHud({ you, phase, endsAt, round }) {
           <Icon src="/assets/icons/nexus.svg" label="Nexus" />
           <span className="hud__value hud__value--nexus">{you.nexus}</span>
         </div>
+        {typeof you.streak === 'number' && you.streak !== 0 && (
+          <div
+            className={`hud__stat hud__streak ${you.streak > 0 ? 'hud__streak--win' : 'hud__streak--loss'}`}
+            title={
+              you.streak > 0
+                ? `${you.streak} victoire(s) consécutive(s) — bonus de série en cours`
+                : `${Math.abs(you.streak)} défaite(s) consécutive(s) — bonus de série en cours`
+            }
+          >
+            <span className="hud__streak-icon" aria-hidden="true">{you.streak > 0 ? '🔥' : '❄️'}</span>
+            <span className="hud__value">{Math.abs(you.streak)}</span>
+          </div>
+        )}
       </div>
 
       <div className="hud__center">

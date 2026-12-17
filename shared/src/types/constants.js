@@ -26,6 +26,9 @@ export const BASE_INCOME = 5;
 export const INTEREST_PER = 10; // 1 pièce d'intérêt par tranche de 10 pièces gardées
 export const INTEREST_CAP = 5;
 export const WIN_BONUS = 1;
+// Série (streak) : or supplémentaire versé au début de manche selon la série en cours.
+// Index = valeur absolue de la série (victoires consécutives OU défaites consécutives).
+export const STREAK_GOLD = [0, 0, 1, 1, 2, 2, 3, 3, 4, 4, 5];
 export const REROLL_COST = 2;
 export const XP_PRICE = 4;
 export const XP_PER_BUY = 4;

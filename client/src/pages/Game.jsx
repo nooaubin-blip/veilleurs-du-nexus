@@ -6,8 +6,10 @@ import GameHud from '../components/GameHud.jsx';
 import SynergyPanel from '../components/SynergyPanel.jsx';
 import Shop from '../components/Shop.jsx';
 import Lobby from '../components/Lobby.jsx';
+import UnitDetail from '../components/UnitDetail.jsx';
 import { useToast } from '../components/Toast.jsx';
 import { connectSocket, disconnectSocket, getSocket, emit, C2S, S2C } from '../services/socket.js';
+import { startMusic, setMood, stopMusic, setVolume, unlockAudio, playSfx } from '../game/audio.js';
 
 const SETTINGS_KEY = 'nexus:settings';
 const DEFAULT_SETTINGS = { volume: 0.6, quality: 'high', reducedMotion: false, autoRotate: true };
@@ -55,12 +57,14 @@ export default function Game() {
       setMatch(payload);
       setLobby(null);
       setPhaseInfo({ phase: 'recruit', round: payload.round, endsAt: null });
+      playSfx('matchStart');
     };
     const handleState = (payload) => setView(payload);
     const handlePhase = (payload) => {
       setPhaseInfo({ phase: payload.phase, round: payload.round, endsAt: payload.endsAt ?? null });
       if (payload.phase === 'recruit') setLocked(false);
       if (payload.phase !== 'combat') setCombat(null);
+      setMood(payload.phase === 'combat' ? 'combat' : 'calm');
     };
     const handleCombatStart = (payload) => {
       setCombatEnd(null);
@@ -69,12 +73,14 @@ export default function Game() {
     const handleCombatEnd = (payload) => {
       setCombat(null);
       setCombatEnd(payload);
+      playSfx(payload.won ? 'victory' : 'defeat');
     };
     const handleNexus = (payload) => {
       if (payload.players) setMatch((m) => (m ? { ...m, players: payload.players } : m));
     };
     const handleEliminated = (payload) => {
       toast.info(`${payload.name} a été éliminé.`);
+      playSfx('eliminated');
     };
     const handleMatchEnd = (payload) => {
       setMatchEnd(payload);
@@ -82,6 +88,7 @@ export default function Game() {
     };
     const handleError = (payload) => {
       toast.error(payload?.message || 'Une erreur est survenue côté serveur.');
+      playSfx('error');
     };
 
     socket.on('connect', handleConnect);
@@ -112,6 +119,24 @@ export default function Game() {
       socket.off(S2C.ERROR, handleError);
     };
   }, [toast]);
+
+  // Audio d'ambiance : démarre la musique et débloque le contexte au premier geste.
+  useEffect(() => {
+    setVolume(settings.volume);
+    const unlock = () => unlockAudio();
+    window.addEventListener('pointerdown', unlock, { once: true });
+    startMusic('calm');
+    return () => {
+      window.removeEventListener('pointerdown', unlock);
+      stopMusic();
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  // Applique le volume quand le réglage change.
+  useEffect(() => {
+    setVolume(settings.volume);
+  }, [settings.volume]);
 
   // Quitte proprement le matchmaking si l'on sort de l'écran de partie.
   useEffect(() => {
@@ -186,6 +211,7 @@ export default function Game() {
       } else {
         emit(C2S.UNIT_MOVE, { instanceId: selected.instanceId, row, col });
       }
+      playSfx('place');
       setSelected(null);
     },
     [inRecruit, selected, selectedUnit, occupied, board.length, you, toast]
@@ -210,8 +236,13 @@ export default function Game() {
       if (!inRecruit) return;
       const inBoard = board.some((u) => u && u.instanceId === instanceId);
       const inBench = bench.some((u) => u && u.instanceId === instanceId);
-      if (inBoard) emit(C2S.UNIT_BENCH, { instanceId });
-      else if (inBench) emit(C2S.UNIT_SELL, { instanceId });
+      if (inBoard) {
+        emit(C2S.UNIT_BENCH, { instanceId });
+        playSfx('place');
+      } else if (inBench) {
+        emit(C2S.UNIT_SELL, { instanceId });
+        playSfx('sell');
+      }
       setSelected(null);
     },
     [inRecruit, board, bench]
@@ -221,6 +252,7 @@ export default function Game() {
     (slot) => {
       if (!inRecruit) return;
       emit(C2S.SHOP_BUY, { slot });
+      playSfx('buy');
     },
     [inRecruit]
   );
@@ -228,28 +260,42 @@ export default function Game() {
   const reroll = useCallback(() => {
     if (!inRecruit) return;
     emit(C2S.SHOP_REROLL);
+    playSfx('reroll');
   }, [inRecruit]);
 
   const buyXp = useCallback(() => {
     if (!inRecruit) return;
     emit(C2S.BUY_XP);
+    playSfx('levelup');
   }, [inRecruit]);
+
+  const toggleShopLock = useCallback(
+    (nextLocked) => {
+      if (!inRecruit) return;
+      emit(C2S.SHOP_LOCK, { locked: nextLocked });
+      playSfx('lock');
+    },
+    [inRecruit]
+  );
 
   const readyForCombat = useCallback(() => {
     if (!inRecruit || locked) return;
     emit(C2S.COMBAT_READY);
+    playSfx('click');
     setLocked(true);
   }, [inRecruit, locked]);
 
   const sellSelected = useCallback(() => {
     if (!selectedUnit) return;
     emit(C2S.UNIT_SELL, { instanceId: selectedUnit.instanceId });
+    playSfx('sell');
     setSelected(null);
   }, [selectedUnit]);
 
   const benchSelected = useCallback(() => {
     if (!selectedUnit || selected.source !== 'board') return;
     emit(C2S.UNIT_BENCH, { instanceId: selectedUnit.instanceId });
+    playSfx('place');
     setSelected(null);
   }, [selectedUnit, selected]);
 
@@ -334,29 +380,20 @@ export default function Game() {
                 );
               })}
             </div>
-
-            {selectedUnit && inRecruit && (
-              <div className="bench__selected glass-soft">
-                <span className="bench__selected-name">
-                  {selectedUnit.def?.name || selectedUnit.unitId}
-                  {selectedUnit.star > 1 ? ` ${'★'.repeat(selectedUnit.star)}` : ''}
-                </span>
-                <div className="bench__selected-actions">
-                  {selected.source === 'board' && (
-                    <button type="button" className="btn btn--ghost btn--sm" onClick={benchSelected}>
-                      Renvoyer en réserve
-                    </button>
-                  )}
-                  <button type="button" className="btn btn--danger btn--sm" onClick={sellSelected}>
-                    Vendre
-                  </button>
-                </div>
-              </div>
-            )}
           </section>
         </div>
 
         <aside className="game-side">
+          {selectedUnit && inRecruit && (
+            <UnitDetail
+              unit={selectedUnit}
+              def={selectedUnit.def}
+              canBench={selected.source === 'board'}
+              onBench={benchSelected}
+              onSell={sellSelected}
+            />
+          )}
+
           <SynergyPanel synergies={synergies} />
 
           <section className="players glass" aria-label="Joueurs">
@@ -382,6 +419,8 @@ export default function Game() {
           onBuy={buyFromShop}
           onReroll={reroll}
           onBuyXp={buyXp}
+          onToggleLock={toggleShopLock}
+          locked={Boolean(you?.shopLocked)}
           busy={!inRecruit}
         />
         <div className="game-ready">

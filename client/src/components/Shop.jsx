@@ -34,7 +34,7 @@ function Portrait({ unit, size = 56 }) {
   );
 }
 
-export default function Shop({ shop = [], gold = 0, onBuy, onReroll, onBuyXp, busy }) {
+export default function Shop({ shop = [], gold = 0, onBuy, onReroll, onBuyXp, onToggleLock, locked = false, busy }) {
   const slots = Array.from({ length: SHOP_SLOTS }, (_, i) => shop[i] ?? null);
 
   return (
@@ -42,6 +42,16 @@ export default function Shop({ shop = [], gold = 0, onBuy, onReroll, onBuyXp, bu
       <div className="shop__header">
         <h3 className="shop__title">Recrutement</h3>
         <div className="shop__actions">
+          <button
+            type="button"
+            className={`btn btn--sm ${locked ? 'btn--primary' : 'btn--ghost'}`}
+            onClick={() => onToggleLock?.(!locked)}
+            disabled={busy}
+            aria-pressed={locked}
+            title={locked ? 'Boutique verrouillée : elle sera conservée à la prochaine manche' : 'Verrouiller la boutique pour la garder à la prochaine manche'}
+          >
+            {locked ? '🔒 Verrouillée' : 'Verrouiller'}
+          </button>
           <button
             type="button"
             className="btn btn--ghost btn--sm"
