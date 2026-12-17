@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-label="Faction Cendre">
+  <defs>
+    <radialGradient id="ceBg" cx="0.5" cy="0.7" r="0.7">
+      <stop offset="0" stop-color="#2a1109"/>
+      <stop offset="1" stop-color="#0a101f"/>
+    </radialGradient>
+    <linearGradient id="ceFlame" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0" stop-color="#b8562f"/>
+      <stop offset="0.45" stop-color="#d8622b"/>
+      <stop offset="0.75" stop-color="#f2a642"/>
+      <stop offset="1" stop-color="#ffd98a"/>
+    </linearGradient>
+    <radialGradient id="ceGlow" cx="0.5" cy="0.66" r="0.5">
+      <stop offset="0" stop-color="#f2a642" stop-opacity="0.5"/>
+      <stop offset="1" stop-color="#d8622b" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect x="0" y="0" width="128" height="128" rx="24" fill="url(#ceBg)"/>
+  <circle cx="64" cy="80" r="52" fill="url(#ceGlow)"/>
+  <!-- outer flame -->
+  <path d="M64,14 Q86,44 84,66 Q100,72 92,92 Q84,112 64,112 Q44,112 36,92 Q28,72 44,66 Q42,44 64,14 Z" fill="url(#ceFlame)"/>
+  <!-- inner flame -->
+  <path d="M64,44 Q76,62 74,78 Q82,84 76,94 Q70,104 64,104 Q58,104 52,94 Q46,84 54,78 Q52,62 64,44 Z" fill="#ffe6a8"/>
+  <!-- embers -->
+  <circle cx="46" cy="40" r="3" fill="#f2a642"/>
+  <circle cx="84" cy="34" r="2.4" fill="#ffd98a"/>
+  <circle cx="94" cy="56" r="2" fill="#d8622b"/>
+  <circle cx="34" cy="60" r="2" fill="#d8622b"/>
+</svg>

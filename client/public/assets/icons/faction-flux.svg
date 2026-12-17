@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-label="Faction Flux">
+  <defs>
+    <linearGradient id="flBg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#08192a"/>
+      <stop offset="1" stop-color="#0a101f"/>
+    </linearGradient>
+    <linearGradient id="flBolt" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#d5f7ff"/>
+      <stop offset="0.5" stop-color="#22d3ee"/>
+      <stop offset="1" stop-color="#2f6fa8"/>
+    </linearGradient>
+  </defs>
+  <rect x="0" y="0" width="128" height="128" rx="24" fill="url(#flBg)"/>
+  <circle cx="64" cy="64" r="50" fill="#22d3ee" opacity="0.1"/>
+  <!-- waves -->
+  <path d="M12,88 Q28,76 44,88 Q60,100 76,88 Q92,76 108,88" fill="none" stroke="#2f6fa8" stroke-width="5" stroke-linecap="round" opacity="0.8"/>
+  <path d="M12,100 Q28,90 44,100 Q60,110 76,100 Q92,90 108,100" fill="none" stroke="#22d3ee" stroke-width="4" stroke-linecap="round" opacity="0.55"/>
+  <!-- lightning bolt -->
+  <polygon points="70,14 40,68 60,68 52,114 90,54 68,54 78,14" fill="url(#flBolt)" stroke="#ecfeff" stroke-width="2" stroke-linejoin="round"/>
+  <!-- spark nodes -->
+  <circle cx="34" cy="40" r="3" fill="#22d3ee"/>
+  <circle cx="96" cy="46" r="3" fill="#22d3ee"/>
+</svg>

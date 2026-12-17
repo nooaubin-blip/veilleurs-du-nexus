@@ -1,0 +1,16 @@
+# Configuration Netlify — déploiement du CLIENT uniquement.
+#
+# Seul le client (React + Vite, application statique) se déploie sur Netlify.
+# Le serveur (Node + Socket.IO + Postgres) doit être hébergé ailleurs
+# (Render, Railway, Fly.io, VPS...). En production, renseignez la variable
+# d'environnement VITE_SERVER_URL avec l'URL de ce serveur, par exemple :
+#   VITE_SERVER_URL=https://nexus-server.onrender.com
+
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200

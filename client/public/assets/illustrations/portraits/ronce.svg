@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-label="Portrait Ronce, la Racine Farouche">
+  <defs>
+    <linearGradient id="ronBg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#16281c"/>
+      <stop offset="1" stop-color="#0a1018"/>
+    </linearGradient>
+    <linearGradient id="ronWood" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#6b4f2a"/>
+      <stop offset="1" stop-color="#3f6b4d"/>
+    </linearGradient>
+    <radialGradient id="ronGlow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#3f6b4d" stop-opacity="0.6"/>
+      <stop offset="1" stop-color="#3f6b4d" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect x="0" y="0" width="256" height="256" rx="28" fill="url(#ronBg)"/>
+  <circle cx="128" cy="120" r="92" fill="url(#ronGlow)"/>
+  <!-- twisting roots -->
+  <path d="M128,40 Q96,84 120,120 Q144,154 110,196 Q96,214 72,208" fill="none" stroke="url(#ronWood)" stroke-width="16" stroke-linecap="round"/>
+  <path d="M128,40 Q160,84 136,120 Q112,154 146,196 Q160,214 184,208" fill="none" stroke="url(#ronWood)" stroke-width="16" stroke-linecap="round"/>
+  <path d="M128,40 L128,210" stroke="url(#ronWood)" stroke-width="14" stroke-linecap="round"/>
+  <!-- thorns -->
+  <g fill="#8fd88a">
+    <polygon points="112,74 92,66 110,90"/>
+    <polygon points="146,110 168,102 148,126"/>
+    <polygon points="108,150 86,144 106,168"/>
+    <polygon points="150,178 172,170 152,194"/>
+  </g>
+  <!-- core -->
+  <circle cx="128" cy="120" r="22" fill="#3f6b4d" stroke="#22d3ee" stroke-width="3"/>
+  <circle cx="128" cy="120" r="9" fill="#22d3ee"/>
+  <circle cx="128" cy="120" r="4" fill="#ecfeff"/>
+  <!-- roots base -->
+  <path d="M84,216 Q108,200 128,216 Q148,200 172,216" fill="none" stroke="#4a3518" stroke-width="7" stroke-linecap="round"/>
+  <rect x="0" y="228" width="256" height="28" rx="14" fill="#22d3ee" opacity="0.12"/>
+</svg>

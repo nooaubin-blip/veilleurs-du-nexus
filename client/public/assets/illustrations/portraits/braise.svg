@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-label="Portrait Braise, l'Étincelle Furieuse">
+  <defs>
+    <radialGradient id="braBg" cx="0.5" cy="0.72" r="0.75">
+      <stop offset="0" stop-color="#2a1109"/>
+      <stop offset="1" stop-color="#0a1018"/>
+    </radialGradient>
+    <linearGradient id="braFlame" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0" stop-color="#b8562f"/>
+      <stop offset="0.5" stop-color="#d8622b"/>
+      <stop offset="0.8" stop-color="#f2a642"/>
+      <stop offset="1" stop-color="#ffd98a"/>
+    </linearGradient>
+    <radialGradient id="braGlow" cx="0.5" cy="0.68" r="0.5">
+      <stop offset="0" stop-color="#f2a642" stop-opacity="0.5"/>
+      <stop offset="1" stop-color="#d8622b" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect x="0" y="0" width="256" height="256" rx="28" fill="url(#braBg)"/>
+  <circle cx="128" cy="150" r="96" fill="url(#braGlow)"/>
+  <!-- main flame -->
+  <path d="M128,32 Q164,86 158,128 Q186,142 170,176 Q156,208 128,214 Q100,208 86,176 Q70,142 98,128 Q92,86 128,32 Z" fill="url(#braFlame)"/>
+  <path d="M128,82 Q146,120 142,146 Q158,156 148,180 Q138,200 128,202 Q118,200 108,180 Q98,156 114,146 Q110,120 128,82 Z" fill="#ffe6a8"/>
+  <path d="M128,124 Q136,146 132,162 Q140,170 134,184 Q129,192 128,192 Q127,192 122,184 Q116,170 124,162 Q120,146 128,124 Z" fill="#fff6e0" opacity="0.9"/>
+  <!-- embers -->
+  <circle cx="86" cy="72" r="3.4" fill="#f2a642"/>
+  <circle cx="176" cy="60" r="2.8" fill="#ffd98a"/>
+  <circle cx="194" cy="104" r="2.4" fill="#d8622b"/>
+  <circle cx="62" cy="112" r="2.6" fill="#d8622b"/>
+  <!-- sparks rising -->
+  <path d="M104,26 L110,14 M150,24 L156,10" stroke="#ffd98a" stroke-width="3" stroke-linecap="round" opacity="0.8"/>
+  <rect x="0" y="228" width="256" height="28" rx="14" fill="#22d3ee" opacity="0.12"/>
+</svg>

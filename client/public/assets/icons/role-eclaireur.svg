@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-label="Rôle Éclaireur">
+  <defs>
+    <linearGradient id="reBg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0c1c24"/>
+      <stop offset="1" stop-color="#0a101f"/>
+    </linearGradient>
+    <linearGradient id="reBow" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#e0b34b"/>
+      <stop offset="1" stop-color="#a97c21"/>
+    </linearGradient>
+    <radialGradient id="reEye" cx="0.42" cy="0.4" r="0.65">
+      <stop offset="0" stop-color="#eafcff"/>
+      <stop offset="0.55" stop-color="#22d3ee"/>
+      <stop offset="1" stop-color="#0e7490"/>
+    </radialGradient>
+  </defs>
+  <rect x="0" y="0" width="128" height="128" rx="24" fill="url(#reBg)"/>
+  <circle cx="64" cy="64" r="48" fill="#22d3ee" opacity="0.08"/>
+  <!-- bow arc -->
+  <path d="M40,20 Q92,64 40,108" fill="none" stroke="url(#reBow)" stroke-width="7" stroke-linecap="round"/>
+  <!-- bow string -->
+  <line x1="40" y1="20" x2="40" y2="108" stroke="#dbeafe" stroke-width="2" opacity="0.7"/>
+  <!-- arrow -->
+  <line x1="30" y1="64" x2="104" y2="64" stroke="#a6b8c9" stroke-width="3"/>
+  <polygon points="104,64 88,56 88,72" fill="#e0b34b"/>
+  <!-- eye at rest point -->
+  <ellipse cx="60" cy="64" rx="20" ry="12" fill="url(#reEye)" stroke="#0a101f" stroke-width="2"/>
+  <circle cx="60" cy="64" r="6" fill="#0a101f"/>
+  <circle cx="58" cy="62" r="2.4" fill="#eafcff"/>
+  <path d="M40,64 Q60,50 80,64 Q60,78 40,64 Z" fill="none" stroke="#ecfeff" stroke-width="1.6" opacity="0.6"/>
+</svg>

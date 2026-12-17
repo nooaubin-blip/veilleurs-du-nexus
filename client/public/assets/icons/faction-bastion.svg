@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-label="Faction Bastion">
+  <defs>
+    <linearGradient id="baBg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#101d36"/>
+      <stop offset="1" stop-color="#0a101f"/>
+    </linearGradient>
+    <linearGradient id="baStone" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#a6b8c9"/>
+      <stop offset="1" stop-color="#6f7d8c"/>
+    </linearGradient>
+    <linearGradient id="baGold" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f6df9a"/>
+      <stop offset="1" stop-color="#c8971f"/>
+    </linearGradient>
+  </defs>
+  <rect x="0" y="0" width="128" height="128" rx="24" fill="url(#baBg)"/>
+  <!-- ramparts wall -->
+  <path d="M22,58 L22,44 L34,44 L34,58 L46,58 L46,44 L58,58 L70,44 L70,58 L82,58 L82,44 L94,44 L94,58 L106,58 L106,104 L22,104 Z" fill="url(#baStone)"/>
+  <rect x="22" y="72" width="84" height="32" fill="#5b6776"/>
+  <!-- central tower -->
+  <rect x="52" y="30" width="24" height="74" fill="url(#baStone)"/>
+  <polygon points="52,30 64,14 76,30" fill="#8ea2b3"/>
+  <rect x="58" y="46" width="12" height="14" rx="2" fill="#0a101f"/>
+  <rect x="58" y="70" width="12" height="20" rx="2" fill="#0a101f"/>
+  <!-- flag -->
+  <line x1="64" y1="14" x2="64" y2="2" stroke="#6f7d8c" stroke-width="3"/>
+  <polygon points="64,2 86,8 64,16" fill="url(#baGold)"/>
+  <!-- battlements details -->
+  <g fill="#4a5563">
+    <rect x="28" y="80" width="8" height="18"/>
+    <rect x="44" y="80" width="8" height="18"/>
+    <rect x="76" y="80" width="8" height="18"/>
+    <rect x="92" y="80" width="8" height="18"/>
+  </g>
+</svg>

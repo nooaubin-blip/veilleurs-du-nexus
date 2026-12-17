@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-label="Or">
+  <defs>
+    <radialGradient id="goldFace" cx="0.38" cy="0.34" r="0.72">
+      <stop offset="0" stop-color="#f9ecc0"/>
+      <stop offset="0.5" stop-color="#e0b34b"/>
+      <stop offset="1" stop-color="#a97c21"/>
+    </radialGradient>
+    <linearGradient id="goldEdge" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#c8971f"/>
+      <stop offset="1" stop-color="#7c5610"/>
+    </linearGradient>
+    <radialGradient id="goldGlow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#e0b34b" stop-opacity="0.45"/>
+      <stop offset="1" stop-color="#e0b34b" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect x="0" y="0" width="128" height="128" rx="24" fill="#0a101f"/>
+  <circle cx="64" cy="64" r="54" fill="url(#goldGlow)"/>
+  <circle cx="64" cy="64" r="40" fill="url(#goldEdge)"/>
+  <circle cx="64" cy="64" r="34" fill="url(#goldFace)"/>
+  <circle cx="64" cy="64" r="34" fill="none" stroke="#f9ecc0" stroke-width="1.5" opacity="0.7"/>
+  <circle cx="64" cy="64" r="24" fill="none" stroke="#a97c21" stroke-width="2" opacity="0.55"/>
+  <polygon points="64,40 70,58 88,64 70,70 64,88 58,70 40,64 58,58" fill="#f9ecc0" opacity="0.85"/>
+  <circle cx="64" cy="64" r="7" fill="#a97c21"/>
+  <ellipse cx="52" cy="50" rx="8" ry="5" fill="#ffffff" opacity="0.5" transform="rotate(-30 52 50)"/>
+</svg>

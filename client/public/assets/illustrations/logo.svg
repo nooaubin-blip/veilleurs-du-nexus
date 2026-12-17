@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="Les Veilleurs du Nexus">
+  <defs>
+    <linearGradient id="logoBg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0b1220"/>
+      <stop offset="0.55" stop-color="#0a0f1a"/>
+      <stop offset="1" stop-color="#05070d"/>
+    </linearGradient>
+    <linearGradient id="logoCrystal" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#7fe9fb"/>
+      <stop offset="0.45" stop-color="#22d3ee"/>
+      <stop offset="1" stop-color="#0e7490"/>
+    </linearGradient>
+    <linearGradient id="logoGold" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f6df9a"/>
+      <stop offset="0.5" stop-color="#e0b34b"/>
+      <stop offset="1" stop-color="#a97c21"/>
+    </linearGradient>
+    <radialGradient id="logoGlow" cx="0.5" cy="0.42" r="0.5">
+      <stop offset="0" stop-color="#22d3ee" stop-opacity="0.55"/>
+      <stop offset="0.6" stop-color="#22d3ee" stop-opacity="0.12"/>
+      <stop offset="1" stop-color="#22d3ee" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="logoRing" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#e0b34b"/>
+      <stop offset="0.5" stop-color="#22d3ee"/>
+      <stop offset="1" stop-color="#e0b34b"/>
+    </linearGradient>
+  </defs>
+
+  <rect x="0" y="0" width="512" height="512" rx="72" fill="url(#logoBg)"/>
+  <circle cx="256" cy="228" r="180" fill="url(#logoGlow)"/>
+
+  <!-- Outer nexus ring -->
+  <circle cx="256" cy="228" r="150" fill="none" stroke="url(#logoRing)" stroke-width="6" opacity="0.9"/>
+  <circle cx="256" cy="228" r="128" fill="none" stroke="#e0b34b" stroke-width="2" opacity="0.45"/>
+
+  <!-- Rune ticks around the ring -->
+  <g stroke="#e0b34b" stroke-width="4" opacity="0.75" stroke-linecap="round">
+    <line x1="256" y1="62" x2="256" y2="86"/>
+    <line x1="256" y1="370" x2="256" y2="394"/>
+    <line x1="90" y1="228" x2="114" y2="228"/>
+    <line x1="398" y1="228" x2="422" y2="228"/>
+  </g>
+
+  <!-- Nexus crystal -->
+  <g>
+    <polygon points="256,96 322,228 256,360 190,228" fill="url(#logoCrystal)"/>
+    <polygon points="256,96 256,360 190,228" fill="#0b1220" opacity="0.28"/>
+    <polygon points="256,120 300,228 256,336 212,228" fill="none" stroke="#ecfeff" stroke-width="3" opacity="0.7"/>
+    <polygon points="256,150 278,228 256,300 234,228" fill="#ecfeff" opacity="0.25"/>
+  </g>
+
+  <!-- Gold rays / wings -->
+  <g fill="url(#logoGold)" opacity="0.95">
+    <polygon points="186,206 120,178 176,224"/>
+    <polygon points="326,206 392,178 336,224"/>
+    <polygon points="176,258 118,286 186,250"/>
+    <polygon points="336,258 394,286 326,250"/>
+  </g>
+
+  <!-- Orbiting sparks -->
+  <circle cx="256" cy="78" r="7" fill="#e0b34b"/>
+  <circle cx="406" cy="228" r="6" fill="#22d3ee"/>
+  <circle cx="106" cy="228" r="6" fill="#22d3ee"/>
+  <circle cx="256" cy="382" r="7" fill="#e0b34b"/>
+
+  <!-- Title -->
+  <text x="256" y="452" text-anchor="middle" font-family="'Cinzel','Trajan Pro',Georgia,serif" font-size="34" font-weight="700" letter-spacing="3" fill="url(#logoGold)">LES VEILLEURS</text>
+  <text x="256" y="486" text-anchor="middle" font-family="'Cinzel','Trajan Pro',Georgia,serif" font-size="22" font-weight="600" letter-spacing="10" fill="#22d3ee">DU NEXUS</text>
+</svg>

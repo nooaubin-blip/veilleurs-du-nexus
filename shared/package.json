@@ -1,0 +1,14 @@
+{
+  "name": "@nexus/shared",
+  "version": "0.1.0",
+  "description": "Types, constantes et données de jeu partagées entre le client et le serveur",
+  "type": "module",
+  "main": "src/index.js",
+  "exports": {
+    ".": "./src/index.js",
+    "./game-data/units": "./src/game-data/units.js",
+    "./game-data/synergies": "./src/game-data/synergies.js",
+    "./types/constants": "./src/types/constants.js",
+    "./types/events": "./src/types/events.js"
+  }
+}

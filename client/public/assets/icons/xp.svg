@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-label="Expérience">
+  <defs>
+    <linearGradient id="xpParch" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f3e2b0"/>
+      <stop offset="1" stop-color="#cfae6a"/>
+    </linearGradient>
+    <linearGradient id="xpStar" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#bff6ff"/>
+      <stop offset="1" stop-color="#22d3ee"/>
+    </linearGradient>
+    <radialGradient id="xpGlow" cx="0.5" cy="0.42" r="0.5">
+      <stop offset="0" stop-color="#22d3ee" stop-opacity="0.4"/>
+      <stop offset="1" stop-color="#22d3ee" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect x="0" y="0" width="128" height="128" rx="24" fill="#0a101f"/>
+  <circle cx="64" cy="60" r="52" fill="url(#xpGlow)"/>
+  <!-- parchment -->
+  <path d="M34,30 Q40,24 46,30 L82,30 Q88,24 94,30 L94,96 Q88,102 82,96 L46,96 Q40,102 34,96 Z" fill="url(#xpParch)"/>
+  <path d="M34,30 Q40,24 46,30 L64,30 L64,96 L46,96 Q40,102 34,96 Z" fill="#b8944f" opacity="0.35"/>
+  <line x1="46" y1="46" x2="82" y2="46" stroke="#a97c21" stroke-width="3" opacity="0.5"/>
+  <line x1="46" y1="56" x2="82" y2="56" stroke="#a97c21" stroke-width="3" opacity="0.5"/>
+  <!-- cyan star -->
+  <polygon points="64,52 71,72 92,72 75,85 81,106 64,93 47,106 53,85 36,72 57,72" fill="url(#xpStar)" stroke="#ecfeff" stroke-width="1.5"/>
+  <circle cx="62" cy="78" r="3" fill="#ecfeff" opacity="0.8"/>
+</svg>

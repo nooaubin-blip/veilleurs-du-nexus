@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-label="Portrait Colosse, le Veilleur Éternel">
+  <defs>
+    <linearGradient id="colBg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#28323f"/>
+      <stop offset="1" stop-color="#0a1018"/>
+    </linearGradient>
+    <linearGradient id="colBody" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#c3cfdb"/>
+      <stop offset="1" stop-color="#8896a6"/>
+    </linearGradient>
+    <linearGradient id="colGold" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f6df9a"/>
+      <stop offset="1" stop-color="#c8971f"/>
+    </linearGradient>
+    <radialGradient id="colGlow" cx="0.5" cy="0.4" r="0.5">
+      <stop offset="0" stop-color="#8896a6" stop-opacity="0.5"/>
+      <stop offset="1" stop-color="#8896a6" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect x="0" y="0" width="256" height="256" rx="28" fill="url(#colBg)"/>
+  <circle cx="128" cy="110" r="98" fill="url(#colGlow)"/>
+  <!-- colossus bust -->
+  <path d="M76,214 Q64,150 76,110 Q86,72 128,66 Q170,72 180,110 Q192,150 180,214 Z" fill="url(#colBody)"/>
+  <!-- shoulders -->
+  <path d="M56,214 Q48,150 78,120 L78,214 Z" fill="#6f7d8c"/>
+  <path d="M200,214 Q208,150 178,120 L178,214 Z" fill="#6f7d8c"/>
+  <!-- head/helm -->
+  <path d="M102,68 Q102,34 128,34 Q154,34 154,68 Q154,86 128,90 Q102,86 102,68 Z" fill="#a6b8c9"/>
+  <path d="M104,64 L152,64" stroke="#22d3ee" stroke-width="3"/>
+  <circle cx="128" cy="52" r="6" fill="#22d3ee"/>
+  <!-- chest core -->
+  <circle cx="128" cy="128" r="26" fill="#0a1018"/>
+  <circle cx="128" cy="128" r="26" fill="none" stroke="url(#colGold)" stroke-width="5"/>
+  <polygon points="128,108 142,128 128,148 114,128" fill="#22d3ee"/>
+  <circle cx="128" cy="128" r="4" fill="#ecfeff"/>
+  <!-- rune belt -->
+  <g fill="url(#colGold)">
+    <rect x="96" y="176" width="64" height="10" rx="4"/>
+    <circle cx="104" cy="166" r="4"/>
+    <circle cx="128" cy="162" r="4"/>
+    <circle cx="152" cy="166" r="4"/>
+  </g>
+  <rect x="0" y="228" width="256" height="28" rx="14" fill="#22d3ee" opacity="0.12"/>
+</svg>

@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Fond de menu du Nexus">
+  <defs>
+    <linearGradient id="mbSky" x1="0" y1="0" x2="0.2" y2="1">
+      <stop offset="0" stop-color="#0a101f"/>
+      <stop offset="0.5" stop-color="#080d17"/>
+      <stop offset="1" stop-color="#03050a"/>
+    </linearGradient>
+    <radialGradient id="mbNebula1" cx="0.32" cy="0.3" r="0.45">
+      <stop offset="0" stop-color="#22d3ee" stop-opacity="0.30"/>
+      <stop offset="0.6" stop-color="#1b4a63" stop-opacity="0.12"/>
+      <stop offset="1" stop-color="#22d3ee" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="mbNebula2" cx="0.78" cy="0.62" r="0.5">
+      <stop offset="0" stop-color="#e0b34b" stop-opacity="0.22"/>
+      <stop offset="0.6" stop-color="#5a4020" stop-opacity="0.10"/>
+      <stop offset="1" stop-color="#e0b34b" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="mbCrystalGlow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#7fe9fb" stop-opacity="0.8"/>
+      <stop offset="0.5" stop-color="#22d3ee" stop-opacity="0.3"/>
+      <stop offset="1" stop-color="#22d3ee" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="mbCrystal" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#bff6ff"/>
+      <stop offset="0.5" stop-color="#22d3ee"/>
+      <stop offset="1" stop-color="#0e7490"/>
+    </linearGradient>
+    <linearGradient id="mbHorizon" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0a1220" stop-opacity="0"/>
+      <stop offset="1" stop-color="#02040a"/>
+    </linearGradient>
+  </defs>
+
+  <rect x="0" y="0" width="1280" height="720" fill="url(#mbSky)"/>
+
+  <!-- Nebulae -->
+  <ellipse cx="410" cy="216" rx="420" ry="260" fill="url(#mbNebula1)"/>
+  <ellipse cx="998" cy="446" rx="440" ry="280" fill="url(#mbNebula2)"/>
+
+  <!-- Star field -->
+  <g fill="#dbeafe">
+    <circle cx="120" cy="90" r="1.6" opacity="0.9"/>
+    <circle cx="240" cy="150" r="1.2" opacity="0.6"/>
+    <circle cx="360" cy="70" r="1.8" opacity="0.85"/>
+    <circle cx="470" cy="180" r="1.1" opacity="0.5"/>
+    <circle cx="600" cy="110" r="1.5" opacity="0.75"/>
+    <circle cx="720" cy="60" r="1.2" opacity="0.55"/>
+    <circle cx="860" cy="140" r="1.9" opacity="0.9"/>
+    <circle cx="990" cy="80" r="1.3" opacity="0.6"/>
+    <circle cx="1120" cy="160" r="1.6" opacity="0.8"/>
+    <circle cx="1240" cy="100" r="1.2" opacity="0.55"/>
+    <circle cx="60" cy="300" r="1.4" opacity="0.6"/>
+    <circle cx="180" cy="420" r="1.7" opacity="0.8"/>
+    <circle cx="320" cy="360" r="1.1" opacity="0.5"/>
+    <circle cx="520" cy="460" r="1.5" opacity="0.7"/>
+    <circle cx="660" cy="380" r="1.2" opacity="0.55"/>
+    <circle cx="800" cy="470" r="1.8" opacity="0.85"/>
+    <circle cx="940" cy="560" r="1.3" opacity="0.6"/>
+    <circle cx="1080" cy="500" r="1.6" opacity="0.8"/>
+    <circle cx="1200" cy="600" r="1.2" opacity="0.5"/>
+    <circle cx="430" cy="600" r="1.5" opacity="0.7"/>
+    <circle cx="150" cy="640" r="1.2" opacity="0.55"/>
+    <circle cx="700" cy="650" r="1.9" opacity="0.85"/>
+  </g>
+  <g fill="#e0b34b">
+    <circle cx="300" cy="120" r="2.2" opacity="0.9"/>
+    <circle cx="900" cy="90" r="2.4" opacity="0.9"/>
+    <circle cx="1150" cy="300" r="2.0" opacity="0.8"/>
+    <circle cx="90" cy="480" r="2.2" opacity="0.8"/>
+    <circle cx="620" cy="540" r="2.0" opacity="0.75"/>
+  </g>
+  <g fill="#22d3ee">
+    <circle cx="200" cy="210" r="2.0" opacity="0.9"/>
+    <circle cx="780" cy="200" r="2.2" opacity="0.85"/>
+    <circle cx="1040" cy="380" r="2.0" opacity="0.8"/>
+    <circle cx="480" cy="300" r="1.8" opacity="0.7"/>
+  </g>
+
+  <!-- Distant monolith ridge -->
+  <path d="M0,720 L0,560 L120,510 L210,560 L330,470 L430,540 L560,500 L680,560 L820,480 L940,540 L1080,470 L1200,540 L1280,505 L1280,720 Z" fill="#070b13"/>
+  <path d="M0,720 L0,620 L160,585 L300,625 L460,570 L620,625 L780,580 L940,630 L1120,585 L1280,625 L1280,720 Z" fill="#04070d"/>
+
+  <!-- Central nexus crystal -->
+  <g transform="translate(640,352)">
+    <circle cx="0" cy="0" r="180" fill="url(#mbCrystalGlow)"/>
+    <polygon points="0,-150 92,0 0,150 -92,0" fill="url(#mbCrystal)"/>
+    <polygon points="0,-150 0,150 -92,0" fill="#040a12" opacity="0.35"/>
+    <polygon points="0,-120 66,0 0,120 -66,0" fill="none" stroke="#eafcff" stroke-width="3" opacity="0.65"/>
+    <polygon points="0,-70 30,0 0,70 -30,0" fill="#eafcff" opacity="0.22"/>
+  </g>
+
+  <!-- Gold orbit arcs -->
+  <g fill="none" stroke="#e0b34b" stroke-width="2" opacity="0.4">
+    <ellipse cx="640" cy="352" rx="300" ry="120"/>
+    <ellipse cx="640" cy="352" rx="380" ry="150" stroke="#22d3ee" opacity="0.28"/>
+  </g>
+
+  <!-- Ground haze -->
+  <rect x="0" y="560" width="1280" height="160" fill="url(#mbHorizon)"/>
+</svg>

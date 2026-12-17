@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-label="Portrait Voile, la Main Secourable">
+  <defs>
+    <linearGradient id="voiBg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1a1436"/>
+      <stop offset="1" stop-color="#0a1018"/>
+    </linearGradient>
+    <linearGradient id="voiCloth" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#b6abec"/>
+      <stop offset="1" stop-color="#7a6bb0"/>
+    </linearGradient>
+    <radialGradient id="voiGlow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#7a6bb0" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#7a6bb0" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect x="0" y="0" width="256" height="256" rx="28" fill="url(#voiBg)"/>
+  <circle cx="128" cy="124" r="96" fill="url(#voiGlow)"/>
+  <!-- draped veil -->
+  <path d="M128,28 Q186,40 196,120 Q202,180 176,220 L80,220 Q54,180 60,120 Q70,40 128,28 Z" fill="url(#voiCloth)"/>
+  <path d="M128,28 Q186,40 196,120 Q202,180 176,220 L128,220 Z" fill="#0a1018" opacity="0.18"/>
+  <!-- folds -->
+  <path d="M92,60 Q84,130 96,214 M128,46 L128,214 M164,60 Q172,130 160,214" stroke="#5b4b8a" stroke-width="2.5" fill="none" opacity="0.6"/>
+  <!-- open hand offering -->
+  <path d="M96,150 Q128,138 160,150 Q150,178 128,186 Q106,178 96,150 Z" fill="#cdd8e2" opacity="0.95"/>
+  <path d="M104,150 L104,132 M120,148 L120,128 M136,148 L136,128 M152,150 L152,132" stroke="#cdd8e2" stroke-width="4" stroke-linecap="round" opacity="0.9"/>
+  <!-- healing spark -->
+  <circle cx="128" cy="120" r="12" fill="#22d3ee" opacity="0.35"/>
+  <circle cx="128" cy="118" r="6" fill="#22d3ee"/>
+  <circle cx="128" cy="118" r="2.5" fill="#ecfeff"/>
+  <rect x="0" y="228" width="256" height="28" rx="14" fill="#22d3ee" opacity="0.12"/>
+</svg>

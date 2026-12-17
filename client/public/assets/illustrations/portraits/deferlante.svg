@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-label="Portrait Déferlante, la Vague Montante">
+  <defs>
+    <linearGradient id="defBg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0c2233"/>
+      <stop offset="1" stop-color="#0a1018"/>
+    </linearGradient>
+    <linearGradient id="defWave1" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#7fc4ef"/>
+      <stop offset="1" stop-color="#2f6fa8"/>
+    </linearGradient>
+    <linearGradient id="defCrest" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#eafcff"/>
+      <stop offset="1" stop-color="#3f8fbf"/>
+    </linearGradient>
+  </defs>
+  <rect x="0" y="0" width="256" height="256" rx="28" fill="url(#defBg)"/>
+  <circle cx="128" cy="140" r="96" fill="#2f6fa8" opacity="0.22"/>
+  <!-- big comber -->
+  <path d="M20,176 Q64,96 128,88 Q176,82 196,120 Q160,116 132,140 Q160,144 176,168 Q136,150 96,166 Q56,182 20,176 Z" fill="url(#defCrest)"/>
+  <path d="M20,176 Q64,96 128,88 Q176,82 196,120 Q184,128 170,140 Q150,120 128,124 Q80,134 60,176 Z" fill="url(#defWave1)"/>
+  <!-- foam dots -->
+  <g fill="#eafcff">
+    <circle cx="150" cy="106" r="4"/>
+    <circle cx="168" cy="116" r="3"/>
+    <circle cx="184" cy="112" r="2.6"/>
+    <circle cx="110" cy="98" r="3.4"/>
+    <circle cx="90" cy="120" r="2.6"/>
+  </g>
+  <!-- lower swells -->
+  <path d="M16,208 Q52,188 92,204 Q132,222 172,204 Q208,188 240,208 L240,232 L16,232 Z" fill="#2f6fa8" opacity="0.75"/>
+  <path d="M16,220 Q60,204 104,218 Q148,232 192,218 Q216,210 240,220 L240,236 L16,236 Z" fill="#3f8fbf" opacity="0.5"/>
+  <!-- gold accent -->
+  <path d="M128,88 L128,110" stroke="#e0b34b" stroke-width="4" stroke-linecap="round"/>
+  <rect x="0" y="228" width="256" height="28" rx="14" fill="#22d3ee" opacity="0.12"/>
+</svg>

@@ -1,0 +1,74 @@
+// Schéma de base de données — « Les Veilleurs du Nexus »
+// Générer avec : npm run db:generate  puis  npm run db:migrate
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id           String              @id @default(cuid())
+  username     String              @unique
+  email        String              @unique
+  passwordHash String
+  createdAt    DateTime            @default(now())
+  profile      PlayerProfile?
+  matches      MatchParticipant[]
+  cosmetics    PlayerCosmetic[]
+}
+
+model PlayerProfile {
+  id          String  @id @default(cuid())
+  userId      String  @unique
+  user        User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+  level       Int     @default(1)
+  xp          Int     @default(0)
+  avatar      String  @default("avatar-veilleur")
+  gamesPlayed Int     @default(0)
+  wins        Int     @default(0)
+  losses      Int     @default(0)
+}
+
+model Cosmetic {
+  code    String           @id
+  name    String
+  kind    String // "avatar" ou "skin"
+  unitId  String? // renseigné pour les skins
+  owners  PlayerCosmetic[]
+}
+
+model PlayerCosmetic {
+  id             String   @id @default(cuid())
+  userId         String
+  user           User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  cosmeticCode   String
+  cosmetic       Cosmetic @relation(fields: [cosmeticCode], references: [code])
+  equippedUnitId String? // pour un skin : identifiant de l'unité sur laquelle il est équipé
+  unlockedAt     DateTime @default(now())
+
+  @@unique([userId, cosmeticCode])
+}
+
+model Match {
+  id           String             @id @default(cuid())
+  createdAt    DateTime           @default(now())
+  rounds       Int
+  winnerId     String?
+  participants MatchParticipant[]
+}
+
+model MatchParticipant {
+  id        String @id @default(cuid())
+  matchId   String
+  match     Match  @relation(fields: [matchId], references: [id], onDelete: Cascade)
+  userId    String
+  user      User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  placement Int
+  nexus     Int
+  rounds    Int
+  won       Boolean @default(false)
+}

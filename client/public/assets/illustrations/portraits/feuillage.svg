@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-label="Portrait Feuillage, le Souffle Vert">
+  <defs>
+    <linearGradient id="feuBg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#16281c"/>
+      <stop offset="1" stop-color="#0a1018"/>
+    </linearGradient>
+    <linearGradient id="feuLeaf" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#8fd88a"/>
+      <stop offset="1" stop-color="#4f8a5b"/>
+    </linearGradient>
+    <linearGradient id="feuBlade" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#d5f7ff"/>
+      <stop offset="1" stop-color="#22d3ee"/>
+    </linearGradient>
+  </defs>
+  <rect x="0" y="0" width="256" height="256" rx="28" fill="url(#feuBg)"/>
+  <circle cx="128" cy="120" r="92" fill="#4f8a5b" opacity="0.18"/>
+  <!-- crossed leaf-blades -->
+  <g transform="rotate(45 128 128)">
+    <path d="M128,44 Q150,120 128,210 Q106,120 128,44 Z" fill="url(#feuBlade)" stroke="#0a1018" stroke-width="2"/>
+    <path d="M128,60 L128,196" stroke="#0e7490" stroke-width="2" opacity="0.6"/>
+  </g>
+  <g transform="rotate(-45 128 128)">
+    <path d="M128,44 Q150,120 128,210 Q106,120 128,44 Z" fill="url(#feuBlade)" stroke="#0a1018" stroke-width="2"/>
+    <path d="M128,60 L128,196" stroke="#0e7490" stroke-width="2" opacity="0.6"/>
+  </g>
+  <!-- leaves around -->
+  <path d="M128,120 Q88,96 78,60 Q120,66 128,120 Z" fill="url(#feuLeaf)"/>
+  <path d="M128,120 Q168,96 178,60 Q136,66 128,120 Z" fill="url(#feuLeaf)"/>
+  <path d="M128,120 Q88,144 78,180 Q120,174 128,120 Z" fill="url(#feuLeaf)" opacity="0.85"/>
+  <path d="M128,120 Q168,144 178,180 Q136,174 128,120 Z" fill="url(#feuLeaf)" opacity="0.85"/>
+  <!-- hub -->
+  <circle cx="128" cy="128" r="15" fill="#e0b34b" stroke="#0a1018" stroke-width="3"/>
+  <circle cx="128" cy="128" r="5" fill="#f6df9a"/>
+  <rect x="0" y="228" width="256" height="28" rx="14" fill="#22d3ee" opacity="0.12"/>
+</svg>

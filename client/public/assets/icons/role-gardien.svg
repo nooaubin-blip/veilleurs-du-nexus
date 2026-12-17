@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-label="Rôle Gardien">
+  <defs>
+    <linearGradient id="rgBg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#101d2e"/>
+      <stop offset="1" stop-color="#0a101f"/>
+    </linearGradient>
+    <linearGradient id="rgShield" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#a6b8c9"/>
+      <stop offset="1" stop-color="#5b6b7c"/>
+    </linearGradient>
+    <linearGradient id="rgGold" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f6df9a"/>
+      <stop offset="1" stop-color="#c8971f"/>
+    </linearGradient>
+  </defs>
+  <rect x="0" y="0" width="128" height="128" rx="24" fill="url(#rgBg)"/>
+  <circle cx="64" cy="64" r="48" fill="#22d3ee" opacity="0.08"/>
+  <!-- shield -->
+  <path d="M64,16 L104,30 L104,62 Q104,96 64,114 Q24,96 24,62 L24,30 Z" fill="url(#rgShield)" stroke="#22d3ee" stroke-width="2.5"/>
+  <path d="M64,16 L64,114 Q24,96 24,62 L24,30 Z" fill="#0a101f" opacity="0.18"/>
+  <!-- boss cross -->
+  <path d="M64,34 L64,96 M40,60 L88,60" stroke="url(#rgGold)" stroke-width="7" stroke-linecap="round"/>
+  <circle cx="64" cy="60" r="10" fill="url(#rgGold)" stroke="#0a101f" stroke-width="2"/>
+  <circle cx="64" cy="60" r="3.5" fill="#0a101f"/>
+  <!-- corner rivets -->
+  <circle cx="36" cy="40" r="3" fill="#e0b34b"/>
+  <circle cx="92" cy="40" r="3" fill="#e0b34b"/>
+</svg>

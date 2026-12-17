@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-label="Portrait Pénombre, le Pas Silencieux">
+  <defs>
+    <linearGradient id="penBg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1a1436"/>
+      <stop offset="1" stop-color="#0a1018"/>
+    </linearGradient>
+    <linearGradient id="penHood" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#8f7fce"/>
+      <stop offset="1" stop-color="#5b4b8a"/>
+    </linearGradient>
+    <radialGradient id="penGlow" cx="0.5" cy="0.45" r="0.5">
+      <stop offset="0" stop-color="#5b4b8a" stop-opacity="0.6"/>
+      <stop offset="1" stop-color="#5b4b8a" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect x="0" y="0" width="256" height="256" rx="28" fill="url(#penBg)"/>
+  <circle cx="128" cy="116" r="92" fill="url(#penGlow)"/>
+  <!-- hooded silhouette -->
+  <path d="M128,36 Q176,44 188,100 Q196,150 200,214 L56,214 Q60,150 68,100 Q80,44 128,36 Z" fill="url(#penHood)"/>
+  <path d="M128,36 Q176,44 188,100 Q196,150 200,214 L128,214 Z" fill="#0a1018" opacity="0.28"/>
+  <!-- face shadow -->
+  <path d="M128,72 Q158,80 162,120 Q162,150 128,164 Q94,150 94,120 Q98,80 128,72 Z" fill="#0a1018"/>
+  <!-- glowing eyes -->
+  <circle cx="112" cy="116" r="5" fill="#22d3ee"/>
+  <circle cx="146" cy="116" r="5" fill="#22d3ee"/>
+  <circle cx="112" cy="116" r="2" fill="#ecfeff"/>
+  <circle cx="146" cy="116" r="2" fill="#ecfeff"/>
+  <!-- cloak clasp -->
+  <circle cx="128" cy="182" r="9" fill="#e0b34b" stroke="#0a1018" stroke-width="2"/>
+  <!-- shadows -->
+  <path d="M40,214 Q60,196 92,214" fill="none" stroke="#3a2f66" stroke-width="5" stroke-linecap="round"/>
+  <path d="M164,214 Q196,196 216,214" fill="none" stroke="#3a2f66" stroke-width="5" stroke-linecap="round"/>
+  <rect x="0" y="228" width="256" height="28" rx="14" fill="#22d3ee" opacity="0.12"/>
+</svg>

@@ -1,0 +1,28 @@
+# Dépendances
+node_modules/
+**/node_modules/
+
+# Build
+dist/
+client/dist/
+server/dist/
+
+# Environnement (ne jamais committer les vrais secrets)
+.env
+server/.env
+*.local
+
+# Prisma / base locale
+server/prisma/migrations/dev.db*
+
+# Logs & divers
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db
+
+# Netlify (lien de projet local)
+.netlify/
+
+# Assets 3D générés par Blender (à régénérer via tools/blender)
+client/public/assets/models/*.glb

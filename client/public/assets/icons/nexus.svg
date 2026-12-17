@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-label="Cristal de Nexus">
+  <defs>
+    <linearGradient id="nxCrys" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#d5f7ff"/>
+      <stop offset="0.45" stop-color="#22d3ee"/>
+      <stop offset="1" stop-color="#0e7490"/>
+    </linearGradient>
+    <radialGradient id="nxGlow" cx="0.5" cy="0.46" r="0.5">
+      <stop offset="0" stop-color="#7fe9fb" stop-opacity="0.55"/>
+      <stop offset="0.6" stop-color="#22d3ee" stop-opacity="0.14"/>
+      <stop offset="1" stop-color="#22d3ee" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="nxRing" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#e0b34b"/>
+      <stop offset="0.5" stop-color="#22d3ee"/>
+      <stop offset="1" stop-color="#e0b34b"/>
+    </linearGradient>
+  </defs>
+  <rect x="0" y="0" width="128" height="128" rx="24" fill="#0a101f"/>
+  <circle cx="64" cy="62" r="56" fill="url(#nxGlow)"/>
+  <circle cx="64" cy="62" r="50" fill="none" stroke="url(#nxRing)" stroke-width="3" opacity="0.85"/>
+  <polygon points="64,18 92,62 64,110 36,62" fill="url(#nxCrys)"/>
+  <polygon points="64,18 64,110 36,62" fill="#040a12" opacity="0.3"/>
+  <polygon points="64,32 82,62 64,92 46,62" fill="none" stroke="#ecfeff" stroke-width="2.5" opacity="0.7"/>
+  <polygon points="64,46 73,62 64,78 55,62" fill="#ecfeff" opacity="0.28"/>
+  <g stroke="#e0b34b" stroke-width="3" stroke-linecap="round" opacity="0.85">
+    <line x1="64" y1="8" x2="64" y2="18"/>
+    <line x1="64" y1="110" x2="64" y2="120"/>
+    <line x1="8" y1="62" x2="18" y2="62"/>
+    <line x1="110" y1="62" x2="120" y2="62"/>
+  </g>
+</svg>

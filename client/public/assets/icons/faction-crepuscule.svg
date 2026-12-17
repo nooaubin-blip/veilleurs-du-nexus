@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-label="Faction Crépuscule">
+  <defs>
+    <linearGradient id="crBg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#160f2e"/>
+      <stop offset="1" stop-color="#0a101f"/>
+    </linearGradient>
+    <linearGradient id="crMoon" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#c9bff2"/>
+      <stop offset="0.5" stop-color="#7a6bb0"/>
+      <stop offset="1" stop-color="#5b4b8a"/>
+    </linearGradient>
+    <radialGradient id="crGlow" cx="0.5" cy="0.45" r="0.5">
+      <stop offset="0" stop-color="#7a6bb0" stop-opacity="0.5"/>
+      <stop offset="1" stop-color="#5b4b8a" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect x="0" y="0" width="128" height="128" rx="24" fill="url(#crBg)"/>
+  <circle cx="64" cy="60" r="54" fill="url(#crGlow)"/>
+  <!-- crescent -->
+  <path d="M78,24 A42,42 0 1 0 78,104 A32,32 0 1 1 78,24 Z" fill="url(#crMoon)"/>
+  <path d="M78,24 A42,42 0 1 0 78,104 A32,32 0 1 1 78,24 Z" fill="none" stroke="#c9bff2" stroke-width="2" opacity="0.5"/>
+  <!-- stars -->
+  <circle cx="92" cy="40" r="2.4" fill="#e0b34b"/>
+  <circle cx="102" cy="62" r="1.8" fill="#22d3ee"/>
+  <circle cx="90" cy="84" r="2" fill="#c9bff2"/>
+  <circle cx="44" cy="30" r="1.8" fill="#22d3ee"/>
+  <circle cx="34" cy="88" r="1.8" fill="#e0b34b"/>
+</svg>

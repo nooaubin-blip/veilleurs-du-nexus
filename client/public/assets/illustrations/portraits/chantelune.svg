@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-label="Portrait Chantelune, la Voix des Clairières">
+  <defs>
+    <linearGradient id="chaBg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#16281c"/>
+      <stop offset="1" stop-color="#0a1018"/>
+    </linearGradient>
+    <linearGradient id="chaMoon" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#d3f7b5"/>
+      <stop offset="1" stop-color="#7fbf7a"/>
+    </linearGradient>
+    <radialGradient id="chaGlow" cx="0.5" cy="0.45" r="0.5">
+      <stop offset="0" stop-color="#7fbf7a" stop-opacity="0.6"/>
+      <stop offset="1" stop-color="#7fbf7a" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="chaGold" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f6df9a"/>
+      <stop offset="1" stop-color="#c8971f"/>
+    </linearGradient>
+  </defs>
+  <rect x="0" y="0" width="256" height="256" rx="28" fill="url(#chaBg)"/>
+  <circle cx="128" cy="120" r="94" fill="url(#chaGlow)"/>
+  <!-- moon -->
+  <path d="M146,44 A84,84 0 1 0 146,196 A64,64 0 1 1 146,44 Z" fill="url(#chaMoon)"/>
+  <path d="M146,44 A84,84 0 1 0 146,196 A64,64 0 1 1 146,44 Z" fill="none" stroke="#d3f7b5" stroke-width="2" opacity="0.5"/>
+  <!-- sound ripples -->
+  <g fill="none" stroke="#22d3ee" stroke-width="3" stroke-linecap="round" opacity="0.7">
+    <path d="M170,96 Q190,120 170,144"/>
+    <path d="M186,84 Q214,120 186,156"/>
+    <path d="M170,72 Q206,120 170,168" opacity="0.4"/>
+  </g>
+  <!-- leaves -->
+  <path d="M70,196 Q60,168 78,150 Q92,172 70,196 Z" fill="#4f8a5b"/>
+  <path d="M186,196 Q196,168 178,150 Q164,172 186,196 Z" fill="#4f8a5b"/>
+  <!-- spark -->
+  <circle cx="150" cy="120" r="8" fill="url(#chaGold)"/>
+  <circle cx="150" cy="120" r="3" fill="#ecfeff"/>
+  <rect x="0" y="228" width="256" height="28" rx="14" fill="#22d3ee" opacity="0.12"/>
+</svg>

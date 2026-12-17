@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-label="Portrait Rempart, le Mur de Basalte">
+  <defs>
+    <linearGradient id="remBg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#26303c"/>
+      <stop offset="1" stop-color="#0a1018"/>
+    </linearGradient>
+    <linearGradient id="remStone" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#b9c5d1"/>
+      <stop offset="1" stop-color="#6f7d8c"/>
+    </linearGradient>
+    <linearGradient id="remGold" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f6df9a"/>
+      <stop offset="1" stop-color="#c8971f"/>
+    </linearGradient>
+  </defs>
+  <rect x="0" y="0" width="256" height="256" rx="28" fill="url(#remBg)"/>
+  <circle cx="128" cy="120" r="96" fill="#6f7d8c" opacity="0.16"/>
+  <!-- battlement silhouette -->
+  <path d="M40,196 L40,120 L56,120 L56,104 L72,104 L72,120 L88,120 L88,104 L104,104 L104,120 L120,120 L120,96 L136,96 L136,120 L152,120 L152,104 L168,104 L168,120 L184,120 L184,104 L200,104 L200,120 L216,120 L216,196 Z" fill="url(#remStone)"/>
+  <rect x="40" y="150" width="176" height="46" fill="#5b6776"/>
+  <!-- central shield boss -->
+  <path d="M128,84 L168,98 L168,140 Q168,170 128,190 Q88,170 88,140 L88,98 Z" fill="#8ea2b3" stroke="#22d3ee" stroke-width="3"/>
+  <path d="M128,104 L128,172 M104,126 L152,126" stroke="url(#remGold)" stroke-width="7" stroke-linecap="round"/>
+  <circle cx="128" cy="126" r="11" fill="url(#remGold)" stroke="#141b24" stroke-width="2"/>
+  <!-- cracks -->
+  <path d="M60,196 L64,166 L56,150" fill="none" stroke="#141b24" stroke-width="2" opacity="0.5"/>
+  <path d="M196,196 L192,168 L202,152" fill="none" stroke="#141b24" stroke-width="2" opacity="0.5"/>
+  <rect x="0" y="228" width="256" height="28" rx="14" fill="#22d3ee" opacity="0.12"/>
+</svg>

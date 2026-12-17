@@ -1,0 +1,445 @@
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useNavigate } from 'react-router-dom';
+import { PLAYER_ROWS, MAX_LEVEL, UNITS_BY_ID } from '@shared';
+import Board3D from '../components/Board3D.jsx';
+import GameHud from '../components/GameHud.jsx';
+import SynergyPanel from '../components/SynergyPanel.jsx';
+import Shop from '../components/Shop.jsx';
+import Lobby from '../components/Lobby.jsx';
+import { useToast } from '../components/Toast.jsx';
+import { connectSocket, disconnectSocket, getSocket, emit, C2S, S2C } from '../services/socket.js';
+
+const SETTINGS_KEY = 'nexus:settings';
+const DEFAULT_SETTINGS = { volume: 0.6, quality: 'high', reducedMotion: false, autoRotate: true };
+
+function loadSettings() {
+  try {
+    const raw = window.localStorage.getItem(SETTINGS_KEY);
+    if (!raw) return { ...DEFAULT_SETTINGS };
+    return { ...DEFAULT_SETTINGS, ...JSON.parse(raw) };
+  } catch {
+    return { ...DEFAULT_SETTINGS };
+  }
+}
+
+const isPlayerRow = (row) => PLAYER_ROWS.includes(row);
+
+export default function Game() {
+  const navigate = useNavigate();
+  const toast = useToast();
+
+  const [settings] = useState(() => loadSettings());
+  const [connected, setConnected] = useState(false);
+  const [lobby, setLobby] = useState(null);
+  const [match, setMatch] = useState(null); // { roomId, youId, players, round }
+  const [view, setView] = useState(null); // payload state:update
+  const [phaseInfo, setPhaseInfo] = useState({ phase: 'waiting', round: null, endsAt: null });
+  const [combat, setCombat] = useState(null);
+  const [combatEnd, setCombatEnd] = useState(null);
+  const [matchEnd, setMatchEnd] = useState(null);
+  const [selected, setSelected] = useState(null); // { source, instanceId }
+  const [locked, setLocked] = useState(false);
+
+  const youIdRef = useRef(null);
+
+  // --- Connexion et écoute des événements serveur ---
+  useEffect(() => {
+    const socket = connectSocket();
+
+    const handleConnect = () => setConnected(true);
+    const handleDisconnect = () => setConnected(false);
+
+    const handleLobby = (payload) => setLobby(payload);
+    const handleMatchStart = (payload) => {
+      youIdRef.current = payload.youId;
+      setMatch(payload);
+      setLobby(null);
+      setPhaseInfo({ phase: 'recruit', round: payload.round, endsAt: null });
+    };
+    const handleState = (payload) => setView(payload);
+    const handlePhase = (payload) => {
+      setPhaseInfo({ phase: payload.phase, round: payload.round, endsAt: payload.endsAt ?? null });
+      if (payload.phase === 'recruit') setLocked(false);
+      if (payload.phase !== 'combat') setCombat(null);
+    };
+    const handleCombatStart = (payload) => {
+      setCombatEnd(null);
+      setCombat(payload);
+    };
+    const handleCombatEnd = (payload) => {
+      setCombat(null);
+      setCombatEnd(payload);
+    };
+    const handleNexus = (payload) => {
+      if (payload.players) setMatch((m) => (m ? { ...m, players: payload.players } : m));
+    };
+    const handleEliminated = (payload) => {
+      toast.info(`${payload.name} a été éliminé.`);
+    };
+    const handleMatchEnd = (payload) => {
+      setMatchEnd(payload);
+      setPhaseInfo((p) => ({ ...p, phase: 'ended' }));
+    };
+    const handleError = (payload) => {
+      toast.error(payload?.message || 'Une erreur est survenue côté serveur.');
+    };
+
+    socket.on('connect', handleConnect);
+    socket.on('disconnect', handleDisconnect);
+    socket.on(S2C.LOBBY_UPDATE, handleLobby);
+    socket.on(S2C.MATCH_START, handleMatchStart);
+    socket.on(S2C.STATE, handleState);
+    socket.on(S2C.PHASE, handlePhase);
+    socket.on(S2C.COMBAT_START, handleCombatStart);
+    socket.on(S2C.COMBAT_END, handleCombatEnd);
+    socket.on(S2C.NEXUS_UPDATE, handleNexus);
+    socket.on(S2C.PLAYER_ELIMINATED, handleEliminated);
+    socket.on(S2C.MATCH_END, handleMatchEnd);
+    socket.on(S2C.ERROR, handleError);
+
+    return () => {
+      socket.off('connect', handleConnect);
+      socket.off('disconnect', handleDisconnect);
+      socket.off(S2C.LOBBY_UPDATE, handleLobby);
+      socket.off(S2C.MATCH_START, handleMatchStart);
+      socket.off(S2C.STATE, handleState);
+      socket.off(S2C.PHASE, handlePhase);
+      socket.off(S2C.COMBAT_START, handleCombatStart);
+      socket.off(S2C.COMBAT_END, handleCombatEnd);
+      socket.off(S2C.NEXUS_UPDATE, handleNexus);
+      socket.off(S2C.PLAYER_ELIMINATED, handleEliminated);
+      socket.off(S2C.MATCH_END, handleMatchEnd);
+      socket.off(S2C.ERROR, handleError);
+    };
+  }, [toast]);
+
+  // Quitte proprement le matchmaking si l'on sort de l'écran de partie.
+  useEffect(() => {
+    return () => {
+      const socket = getSocket();
+      if (socket && socket.connected) {
+        socket.emit(C2S.QUEUE_LEAVE);
+      }
+      disconnectSocket();
+    };
+  }, []);
+
+  // --- Données dérivées ---
+  const board = view?.board || [];
+  const bench = view?.bench || [];
+  const shop = view?.shop || [];
+  const synergies = view?.synergies || [];
+  const you = view?.you || null;
+  const players = view?.players || match?.players || [];
+  const youId = match?.youId ?? youIdRef.current;
+  const phase = phaseInfo.phase;
+  const inRecruit = phase === 'recruit';
+
+  const occupied = useMemo(() => {
+    const set = new Set();
+    for (const u of board) set.add(`${u.row},${u.col}`);
+    return set;
+  }, [board]);
+
+  const selectedUnit = useMemo(() => {
+    if (!selected) return null;
+    const list = selected.source === 'bench' ? bench : board;
+    const found = list.find((u) => u && u.instanceId === selected.instanceId);
+    if (!found) return null;
+    return { ...found, def: UNITS_BY_ID[found.unitId] || null };
+  }, [selected, bench, board]);
+
+  // Cases de déploiement valides et case surlignée selon la sélection.
+  const boardSelection = useMemo(() => {
+    if (!selected || !inRecruit) return { instanceId: null, deployKeys: null, tile: null };
+    const deployKeys = new Set();
+    for (const row of PLAYER_ROWS) {
+      for (let col = 0; col < 7; col += 1) {
+        if (!occupied.has(`${row},${col}`)) deployKeys.add(`${row},${col}`);
+      }
+    }
+    if (selected.source === 'board' && selectedUnit) {
+      deployKeys.add(`${selectedUnit.row},${selectedUnit.col}`);
+      return { instanceId: selected.instanceId, deployKeys, tile: { row: selectedUnit.row, col: selectedUnit.col } };
+    }
+    return { instanceId: selected.instanceId, deployKeys, tile: null };
+  }, [selected, selectedUnit, occupied, inRecruit]);
+
+  // --- Actions ---
+  const handleTileClick = useCallback(
+    ({ row, col }) => {
+      if (!inRecruit || !selected || !selectedUnit) return;
+      if (!isPlayerRow(row)) {
+        toast.error('Les rangées du haut sont réservées aux ennemis.');
+        return;
+      }
+      if (occupied.has(`${row},${col}`)) {
+        return;
+      }
+      if (selected.source === 'bench') {
+        const max = you?.maxUnits ?? 99;
+        if (board.length >= max) {
+          toast.error(`Limite de ${max} combattants sur le plateau atteinte.`);
+          return;
+        }
+        emit(C2S.UNIT_PLACE, { instanceId: selected.instanceId, row, col });
+      } else {
+        emit(C2S.UNIT_MOVE, { instanceId: selected.instanceId, row, col });
+      }
+      setSelected(null);
+    },
+    [inRecruit, selected, selectedUnit, occupied, board.length, you, toast]
+  );
+
+  const handleUnitClick = useCallback(
+    (instanceId) => {
+      if (!inRecruit) return;
+      setSelected((cur) => {
+        if (cur && cur.instanceId === instanceId) return null;
+        const inBench = bench.some((u) => u && u.instanceId === instanceId);
+        const inBoard = board.some((u) => u && u.instanceId === instanceId);
+        if (!inBench && !inBoard) return cur;
+        return { source: inBench ? 'bench' : 'board', instanceId };
+      });
+    },
+    [inRecruit, bench, board]
+  );
+
+  const handleUnitContext = useCallback(
+    (instanceId) => {
+      if (!inRecruit) return;
+      const inBoard = board.some((u) => u && u.instanceId === instanceId);
+      const inBench = bench.some((u) => u && u.instanceId === instanceId);
+      if (inBoard) emit(C2S.UNIT_BENCH, { instanceId });
+      else if (inBench) emit(C2S.UNIT_SELL, { instanceId });
+      setSelected(null);
+    },
+    [inRecruit, board, bench]
+  );
+
+  const buyFromShop = useCallback(
+    (slot) => {
+      if (!inRecruit) return;
+      emit(C2S.SHOP_BUY, { slot });
+    },
+    [inRecruit]
+  );
+
+  const reroll = useCallback(() => {
+    if (!inRecruit) return;
+    emit(C2S.SHOP_REROLL);
+  }, [inRecruit]);
+
+  const buyXp = useCallback(() => {
+    if (!inRecruit) return;
+    emit(C2S.BUY_XP);
+  }, [inRecruit]);
+
+  const readyForCombat = useCallback(() => {
+    if (!inRecruit || locked) return;
+    emit(C2S.COMBAT_READY);
+    setLocked(true);
+  }, [inRecruit, locked]);
+
+  const sellSelected = useCallback(() => {
+    if (!selectedUnit) return;
+    emit(C2S.UNIT_SELL, { instanceId: selectedUnit.instanceId });
+    setSelected(null);
+  }, [selectedUnit]);
+
+  const benchSelected = useCallback(() => {
+    if (!selectedUnit || selected.source !== 'board') return;
+    emit(C2S.UNIT_BENCH, { instanceId: selectedUnit.instanceId });
+    setSelected(null);
+  }, [selectedUnit, selected]);
+
+  const cancelQueue = useCallback(() => {
+    emit(C2S.QUEUE_LEAVE);
+    disconnectSocket();
+    navigate('/menu');
+  }, [navigate]);
+
+  // --- Rendu : salon d'attente ---
+  if (phase === 'waiting' && !match) {
+    return (
+      <main className="screen screen--game screen--lobby">
+        <div className="game-topbar">
+          <button type="button" className="btn btn--ghost btn--sm" onClick={cancelQueue}>
+            ← Quitter
+          </button>
+          <span className={`conn-dot ${connected ? 'conn-dot--on' : 'conn-dot--off'}`} title={connected ? 'Connecté' : 'Déconnecté'} />
+        </div>
+        <Lobby lobby={lobby} onCancel={cancelQueue} onReady={() => emit(C2S.ROOM_READY)} busy={!connected} youId={youId} />
+      </main>
+    );
+  }
+
+  // --- Rendu : partie en cours ---
+  const showResult = phase === 'result' && combatEnd;
+
+  return (
+    <main className="screen screen--game">
+      <div className="game-topbar">
+        <button type="button" className="btn btn--ghost btn--sm" onClick={cancelQueue}>
+          ← Quitter
+        </button>
+        <span className={`conn-dot ${connected ? 'conn-dot--on' : 'conn-dot--off'}`} title={connected ? 'Connecté' : 'Déconnecté'} />
+      </div>
+
+      <GameHud you={you} phase={phase} endsAt={phaseInfo.endsAt} round={phaseInfo.round ?? match?.round} />
+
+      <div className="game-layout">
+        <div className="game-main">
+          <Board3D
+            board={board}
+            combat={combat}
+            settings={settings}
+            selected={boardSelection}
+            onTileClick={handleTileClick}
+            onUnitClick={handleUnitClick}
+            onUnitContext={handleUnitContext}
+          />
+
+          {/* Réserve : 9 emplacements */}
+          <section className="bench glass" aria-label="Réserve">
+            <h3 className="bench__title">Réserve</h3>
+            <div className="bench__slots">
+              {Array.from({ length: 9 }, (_, i) => bench[i] ?? null).map((u, i) => {
+                const def = u ? UNITS_BY_ID[u.unitId] : null;
+                const isSel = selected && u && selected.instanceId === u.instanceId;
+                return (
+                  <button
+                    key={u ? u.instanceId : `empty-${i}`}
+                    type="button"
+                    className={`bench-slot ${u ? '' : 'bench-slot--empty'} ${isSel ? 'is-selected' : ''}`}
+                    disabled={!u || !inRecruit}
+                    onClick={() => u && handleUnitClick(u.instanceId)}
+                    onContextMenu={(e) => {
+                      if (!u) return;
+                      e.preventDefault();
+                      handleUnitContext(u.instanceId);
+                    }}
+                    title={u ? `${def?.name || u.unitId} — clic gauche : sélectionner, clic droit : vendre` : 'Emplacement vide'}
+                  >
+                    {u && def ? (
+                      <>
+                        <span className="bench-slot__dot" style={{ background: def.color }} aria-hidden="true" />
+                        <span className="bench-slot__name">{def.name}</span>
+                        {u.star > 1 && <span className="bench-slot__star">{'★'.repeat(u.star)}</span>}
+                      </>
+                    ) : (
+                      <span className="bench-slot__empty-label" aria-hidden="true" />
+                    )}
+                  </button>
+                );
+              })}
+            </div>
+
+            {selectedUnit && inRecruit && (
+              <div className="bench__selected glass-soft">
+                <span className="bench__selected-name">
+                  {selectedUnit.def?.name || selectedUnit.unitId}
+                  {selectedUnit.star > 1 ? ` ${'★'.repeat(selectedUnit.star)}` : ''}
+                </span>
+                <div className="bench__selected-actions">
+                  {selected.source === 'board' && (
+                    <button type="button" className="btn btn--ghost btn--sm" onClick={benchSelected}>
+                      Renvoyer en réserve
+                    </button>
+                  )}
+                  <button type="button" className="btn btn--danger btn--sm" onClick={sellSelected}>
+                    Vendre
+                  </button>
+                </div>
+              </div>
+            )}
+          </section>
+        </div>
+
+        <aside className="game-side">
+          <SynergyPanel synergies={synergies} />
+
+          <section className="players glass" aria-label="Joueurs">
+            <h3 className="players__title">Joueurs</h3>
+            <ul className="players__list">
+              {players.map((p) => (
+                <li key={p.id} className={`players__item ${p.alive === false ? 'is-dead' : ''} ${p.id === youId ? 'is-you' : ''}`}>
+                  <span className="players__name">{p.name}</span>
+                  <span className="players__nexus">Nexus {p.nexus}</span>
+                  {p.alive === false && <span className="players__tag">Éliminé</span>}
+                </li>
+              ))}
+            </ul>
+          </section>
+        </aside>
+      </div>
+
+      {/* Barre inférieure : boutique + préparation */}
+      <footer className="game-bottom">
+        <Shop
+          shop={shop}
+          gold={you?.gold ?? 0}
+          onBuy={buyFromShop}
+          onReroll={reroll}
+          onBuyXp={buyXp}
+          busy={!inRecruit}
+        />
+        <div className="game-ready">
+          <span className="game-ready__level">
+            Niveau {you?.level ?? '—'}/{MAX_LEVEL}
+          </span>
+          <button
+            type="button"
+            className="btn btn--primary btn--lg"
+            onClick={readyForCombat}
+            disabled={!inRecruit || locked}
+            title={locked ? 'En attente des autres joueurs…' : 'Valider votre plateau'}
+          >
+            {locked ? 'En attente…' : 'Verrouiller / Prêt'}
+          </button>
+        </div>
+      </footer>
+
+      {/* Superposition de résultat de manche */}
+      {showResult && (
+        <div className="overlay" role="dialog" aria-modal="true" aria-label="Résultat de la manche">
+          <div className={`overlay__card glass ${combatEnd.won ? 'overlay__card--win' : 'overlay__card--lose'}`}>
+            <h2 className="overlay__title">{combatEnd.won ? 'Victoire !' : 'Défaite'}</h2>
+            <p className="overlay__detail">
+              {combatEnd.won
+                ? 'Vos Veilleurs ont tenu la ligne.'
+                : 'Votre Nexus a subi une attaque.'}
+            </p>
+            <p className="overlay__damage">
+              Dégâts au Nexus : <strong>{combatEnd.damageToNexus ?? 0}</strong>
+            </p>
+            <p className="overlay__hint">La manche suivante va bientôt commencer…</p>
+          </div>
+        </div>
+      )}
+
+      {/* Superposition de fin de partie */}
+      {matchEnd && (
+        <div className="overlay" role="dialog" aria-modal="true" aria-label="Fin de partie">
+          <div className="overlay__card glass">
+            <h2 className="overlay__title">
+              {matchEnd.placement === 1 ? 'Victoire finale !' : `Placement : ${matchEnd.placement}`}
+            </h2>
+            <ol className="standings">
+              {(matchEnd.standings || []).map((s) => (
+                <li key={s.id} className={`standings__item ${s.id === youId ? 'is-you' : ''}`}>
+                  <span className="standings__place">#{s.placement}</span>
+                  <span className="standings__name">{s.name}</span>
+                  <span className="standings__nexus">Nexus {s.nexus}</span>
+                </li>
+              ))}
+            </ol>
+            <button type="button" className="btn btn--primary btn--block" onClick={() => navigate('/menu')}>
+              Retour au menu
+            </button>
+          </div>
+        </div>
+      )}
+    </main>
+  );
+}

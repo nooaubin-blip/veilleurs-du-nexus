@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-label="Portrait Étincelle, l'Éclair Vif">
+  <defs>
+    <linearGradient id="etiBg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0c2233"/>
+      <stop offset="1" stop-color="#0a1018"/>
+    </linearGradient>
+    <linearGradient id="etiBolt" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#eafcff"/>
+      <stop offset="0.5" stop-color="#3f8fbf"/>
+      <stop offset="1" stop-color="#2f6fa8"/>
+    </linearGradient>
+    <radialGradient id="etiGlow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#3f8fbf" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#3f8fbf" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect x="0" y="0" width="256" height="256" rx="28" fill="url(#etiBg)"/>
+  <circle cx="128" cy="124" r="98" fill="url(#etiGlow)"/>
+  <!-- voltaic arcs -->
+  <path d="M40,90 Q80,60 116,96 Q150,128 196,96" fill="none" stroke="#22d3ee" stroke-width="3" opacity="0.55" stroke-linecap="round"/>
+  <path d="M44,168 Q84,198 120,162 Q154,130 200,168" fill="none" stroke="#22d3ee" stroke-width="3" opacity="0.55" stroke-linecap="round"/>
+  <!-- central bolt -->
+  <polygon points="144,32 84,140 122,140 106,224 172,108 132,108 152,32" fill="url(#etiBolt)" stroke="#eafcff" stroke-width="2.5" stroke-linejoin="round"/>
+  <!-- nodes -->
+  <circle cx="40" cy="90" r="6" fill="#22d3ee"/>
+  <circle cx="196" cy="96" r="5" fill="#22d3ee"/>
+  <circle cx="44" cy="168" r="5" fill="#22d3ee"/>
+  <circle cx="200" cy="168" r="6" fill="#22d3ee"/>
+  <rect x="0" y="228" width="256" height="28" rx="14" fill="#22d3ee" opacity="0.12"/>
+</svg>

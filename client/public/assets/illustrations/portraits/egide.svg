@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-label="Portrait Égide, le Serment Vivant">
+  <defs>
+    <linearGradient id="egiBg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2c3746"/>
+      <stop offset="1" stop-color="#0a1018"/>
+    </linearGradient>
+    <linearGradient id="egiShield" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#cdd8e2"/>
+      <stop offset="1" stop-color="#8ea2b3"/>
+    </linearGradient>
+    <linearGradient id="egiGold" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f6df9a"/>
+      <stop offset="1" stop-color="#c8971f"/>
+    </linearGradient>
+    <radialGradient id="egiGlow" cx="0.5" cy="0.45" r="0.5">
+      <stop offset="0" stop-color="#a6b8c9" stop-opacity="0.5"/>
+      <stop offset="1" stop-color="#a6b8c9" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect x="0" y="0" width="256" height="256" rx="28" fill="url(#egiBg)"/>
+  <circle cx="128" cy="120" r="92" fill="url(#egiGlow)"/>
+  <!-- wings -->
+  <path d="M128,120 Q68,86 40,120 Q68,120 84,146 Q104,132 128,150 Z" fill="url(#egiShield)" opacity="0.85"/>
+  <path d="M128,120 Q188,86 216,120 Q188,120 172,146 Q152,132 128,150 Z" fill="url(#egiShield)" opacity="0.85"/>
+  <g stroke="#5b6b7c" stroke-width="2" opacity="0.5">
+    <line x1="52" y1="122" x2="100" y2="140"/>
+    <line x1="204" y1="122" x2="156" y2="140"/>
+  </g>
+  <!-- central shield -->
+  <path d="M128,44 L188,68 L188,122 Q188,168 128,196 Q68,168 68,122 L68,68 Z" fill="url(#egiShield)" stroke="#22d3ee" stroke-width="3"/>
+  <path d="M128,44 L128,196 Q68,168 68,122 L68,68 Z" fill="#0a1018" opacity="0.16"/>
+  <!-- crossed oath lines + gem -->
+  <path d="M128,66 L128,176" stroke="url(#egiGold)" stroke-width="6" stroke-linecap="round"/>
+  <circle cx="128" cy="112" r="16" fill="#22d3ee" stroke="#0a1018" stroke-width="3"/>
+  <circle cx="128" cy="112" r="7" fill="#ecfeff"/>
+  <rect x="0" y="228" width="256" height="28" rx="14" fill="#22d3ee" opacity="0.12"/>
+</svg>
