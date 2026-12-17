@@ -292,17 +292,28 @@ La configuration [netlify.toml](client/netlify.toml) définit la commande de
 build (`npm run build`), le dossier publié (`dist`) et une règle de *redirect*
 vers `index.html` (routage SPA).
 
-### Serveur → Render / Railway / Fly.io (ou VPS)
+### Serveur → Render (Blueprint `render.yaml`)
 
 ⚠️ **Netlify n'héberge pas de serveur Node/Socket.IO/PostgreSQL** : il ne sert
-que des fichiers statiques. Le serveur doit donc être déployé **ailleurs** :
+que des fichiers statiques. Le serveur doit donc être déployé **ailleurs**.
 
-1. Déployez `server/` sur un hébergeur supportant Node + WebSocket
-   (Render, Railway, Fly.io, VPS…).
-2. Renseignez ses variables d'environnement (`JWT_SECRET`, `CLIENT_ORIGIN` =
-   URL Netlify, `DATABASE_URL`, `NODE_ENV=production`).
-3. Dans les réglages Netlify du client, définissez
-   `VITE_SERVER_URL = https://<votre-serveur>` puis relancez le build.
+Le fichier [render.yaml](render.yaml) à la racine décrit toute l'infrastructure
+(service web Node + base PostgreSQL) : pas besoin de configurer à la main.
+
+1. Créez un compte sur <https://render.com> et connectez votre dépôt GitHub.
+2. **New → Blueprint** → sélectionnez le dépôt `veilleurs-du-nexus` → **Apply**.
+   Render crée automatiquement le service `nexus-server` **et** la base
+   `nexus-db`, puis déploie (build : install + `prisma generate` + `prisma db push`).
+3. Une fois en ligne, notez l'URL du service (ex.
+   `https://nexus-server.onrender.com`) et vérifiez `…/api/health`.
+4. Dans les réglages Netlify du client : **Site configuration → Environment
+   variables** → `VITE_SERVER_URL = https://nexus-server.onrender.com`, puis
+   relancez un déploiement. Le client cible désormais le serveur en ligne.
+
+> Limites du plan gratuit Render : le service web **s'endort** après ~15 min
+> d'inactivité (réveil lent au premier appel) et la base PostgreSQL gratuite
+> **expire** après une période limitée. Pour la production, passez sur un plan
+> payant.
 
 ---
 
